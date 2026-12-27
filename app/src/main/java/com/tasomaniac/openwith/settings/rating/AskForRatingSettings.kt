@@ -3,7 +3,6 @@ package com.tasomaniac.openwith.settings.rating
 import androidx.appcompat.app.AlertDialog
 import androidx.preference.PreferenceCategory
 import com.tasomaniac.openwith.R
-import com.tasomaniac.openwith.data.Analytics
 import com.tasomaniac.openwith.extensions.openUrlSafely
 import com.tasomaniac.openwith.settings.Settings
 import com.tasomaniac.openwith.settings.SettingsFragment
@@ -13,8 +12,7 @@ import javax.inject.Inject
 
 class AskForRatingSettings @Inject constructor(
     fragment: SettingsFragment,
-    private val condition: AskForRatingCondition,
-    private val analytics: Analytics
+    private val condition: AskForRatingCondition
 ) : Settings(fragment) {
 
     private var preferenceCategory: PreferenceCategory? = null
@@ -22,7 +20,6 @@ class AskForRatingSettings @Inject constructor(
     override fun setup() {
         if (isNotDisplayed() && condition.shouldDisplay()) {
             addAskForRatingPreference()
-            analytics.sendEvent("AskForRating", "Added", "New")
         }
     }
 
@@ -43,16 +40,13 @@ class AskForRatingSettings @Inject constructor(
         } else {
             displayNegativeRatingDialog()
         }
-        analytics.sendEvent("AskForRating", "Rating Clicked", rating.toString())
     }
 
     private fun displayPositiveRatingDialog() {
         AlertDialog.Builder(context)
             .setTitle(string.pref_title_category_ask_for_rating)
             .setMessage(string.ask_for_rating_rating_message)
-            .setPositiveButton(string.ask_for_rating_rating_positive_button) { _, _ ->
-                analytics.sendEvent("AskForRating", "Dialog", "Play Store")
-            }
+            .setPositiveButton(string.ask_for_rating_rating_positive_button, null)
             .setOnDismissListener {
                 context.openUrlSafely(STORE_URL)
                 condition.alreadyShown = true
@@ -68,12 +62,10 @@ class AskForRatingSettings @Inject constructor(
             .setNegativeButton(string.cancel, null)
             .setNeutralButton("Never") { _, _ ->
                 condition.alreadyShown = true
-                analytics.sendEvent("AskForRating", "Dialog", "Never")
             }
             .setPositiveButton(android.R.string.ok) { _, _ ->
                 condition.alreadyShown = true
                 Contact.startContactEmailIntent(context)
-                analytics.sendEvent("AskForRating", "Dialog", "Send Email")
             }
             .setOnDismissListener {
                 remove()

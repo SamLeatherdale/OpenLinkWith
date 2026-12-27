@@ -1,17 +1,14 @@
 package com.tasomaniac.openwith.settings.other
 
-import androidx.preference.Preference
 import com.tasomaniac.openwith.BuildConfig
 import com.tasomaniac.openwith.R
-import com.tasomaniac.openwith.data.Analytics
 import com.tasomaniac.openwith.extensions.openUrlSafely
 import com.tasomaniac.openwith.settings.Settings
 import com.tasomaniac.openwith.settings.SettingsFragment
 import javax.inject.Inject
 
 class OtherSettings @Inject constructor(
-    fragment: SettingsFragment,
-    private val analytics: Analytics
+    fragment: SettingsFragment
 ) : Settings(fragment) {
 
     override fun setup() {
@@ -19,24 +16,17 @@ class OtherSettings @Inject constructor(
 
         findPreference(R.string.pref_key_open_source).setOnPreferenceClickListener {
             displayLicensesDialogFragment()
-            trackItemClick(it)
             true
         }
         findPreference(R.string.pref_key_contact).setOnPreferenceClickListener {
             Contact.startContactEmailIntent(context)
-            trackItemClick(it)
             true
         }
         findPreference(R.string.pref_key_source).setOnPreferenceClickListener {
             startViewSource()
-            trackItemClick(it)
             true
         }
         setupVersionPreference()
-    }
-
-    private fun trackItemClick(preference: Preference) {
-        analytics.sendEvent("Preference", "Item Click", preference.key)
     }
 
     private fun setupVersionPreference() {

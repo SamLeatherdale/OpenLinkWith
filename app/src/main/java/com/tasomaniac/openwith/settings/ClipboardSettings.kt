@@ -6,15 +6,13 @@ import android.view.ViewTreeObserver
 import androidx.core.view.doOnLayout
 import androidx.preference.PreferenceCategory
 import com.tasomaniac.openwith.R
-import com.tasomaniac.openwith.data.Analytics
 import com.tasomaniac.openwith.extensions.findFirstUrl
 import com.tasomaniac.openwith.redirect.RedirectFixActivity
 import javax.inject.Inject
 
 class ClipboardSettings @Inject constructor(
     fragment: SettingsFragment,
-    private val clipboardManager: ClipboardManager,
-    private val analytics: Analytics
+    private val clipboardManager: ClipboardManager
 ) : Settings(fragment) {
 
     private var preferenceCategory: PreferenceCategory? = null
@@ -65,7 +63,6 @@ class ClipboardSettings @Inject constructor(
         if (clipUrl != null) {
             if (!isAdded()) {
                 addClipboardPreference()
-                analytics.sendEvent("Clipboard", "Added", "New")
             }
 
             updateClipUrl(clipUrl)
@@ -76,7 +73,6 @@ class ClipboardSettings @Inject constructor(
         findPreference(R.string.pref_key_clipboard).apply {
             setOnPreferenceClickListener {
                 context.startActivity(RedirectFixActivity.createIntent(activity, clipUrl))
-                analytics.sendEvent("Clipboard", "Clicked", "Clicked")
                 true
             }
             summary = clipUrl

@@ -113,12 +113,6 @@ class PreferredAppsActivity : DaggerAppCompatActivity(), ItemClickListener, AppR
             .compose(scheduling.forCompletable())
             .subscribe {
                 notifyHeaderChanged()
-
-                analytics.sendEvent(
-                    category = "Preferred",
-                    action = "Removed",
-                    label = info.displayLabel.toString()
-                )
             }
             .addTo(disposables)
     }

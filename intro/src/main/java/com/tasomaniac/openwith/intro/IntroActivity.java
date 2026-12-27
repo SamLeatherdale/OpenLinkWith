@@ -124,18 +124,6 @@ public class IntroActivity extends AppIntro {
     @Override
     protected void onDestroy() {
         super.onDestroy();
-
-        if (shouldTrackUsageAccess()) {
-            analytics.sendEvent(
-                    "Usage Access",
-                    "Given in first intro",
-                    Boolean.toString(UsageStats.isEnabled(this))
-            );
-        }
         disposables.clear();
-    }
-
-    private boolean shouldTrackUsageAccess() {
-        return getIntent().getBooleanExtra(EXTRA_FIRST_START, false);
     }
 }

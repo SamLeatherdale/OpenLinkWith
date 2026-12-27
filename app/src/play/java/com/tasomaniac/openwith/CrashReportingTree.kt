@@ -4,6 +4,7 @@ import android.util.Log
 import com.google.firebase.Firebase
 import com.google.firebase.crashlytics.crashlytics
 import com.tasomaniac.openwith.extensions.redactUrls
+import com.tasomaniac.openwith.extensions.sanitizeThrowable
 import timber.log.Timber
 
 internal class CrashReportingTree : Timber.Tree() {
@@ -13,9 +14,14 @@ internal class CrashReportingTree : Timber.Tree() {
         if (priority == Log.VERBOSE || priority == Log.DEBUG) {
             return
         }
-        crashlytics.log("$tag: ${redactUrls(message)}")
+        val safeMessage = try {
+            redactUrls(message)
+        } catch (_: Throwable) {
+            "[log redaction failed]"
+        }
+        crashlytics.log("$tag: $safeMessage")
         if (t != null && priority >= Log.WARN) {
-            crashlytics.recordException(t)
+            crashlytics.recordException(sanitizeThrowable(t))
         }
     }
 }

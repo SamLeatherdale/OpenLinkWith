@@ -21,7 +21,7 @@ import org.robolectric.annotation.Config
 class ClipboardSettingsTest {
 
     private val clipboardManager = mock<ClipboardManager>()
-    private val settings = ClipboardSettings(mock(), clipboardManager, mock())
+    private val settings = ClipboardSettings(mock(), clipboardManager)
 
     @Test
     fun clipUrl_extractsUrlFromPlainText() {
