@@ -5,4 +5,3 @@
 - Share-sheet fallback when no app matches.
 - Fixed clipboard refresh and home screen memory spike.
 - Refreshed UI, Korean, per-app language config.
-- Removed ad ID tracking, reduced analytics, redacted URLs in crash logs.
