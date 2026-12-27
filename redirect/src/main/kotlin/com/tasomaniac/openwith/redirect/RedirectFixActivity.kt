@@ -50,35 +50,41 @@ class RedirectFixActivity : DaggerAppCompatActivity() {
         val source = Intent(intent).apply {
             component = null
         }
+        val originalUrl = source.dataString!!
         disposable = Single.just(source)
-            .filter { browserIntentChecker.hasOnlyBrowsers(it) }
+            .filter { unshorten || browserIntentChecker.hasOnlyBrowsers(it) }
             .map { urlFix.fixUrls(it.dataString!!) }
             .flatMap {
                 Maybe.fromCallable<HttpUrl> { it.toHttpUrlOrNull() }
             }
             .compose(if (unshorten) redirectTransformer
-            else MaybeTransformer { source -> source })
-            .map(HttpUrl::toString)
-            .toSingle(source.dataString!!) // fall-back to original data if anything goes wrong
-            .map(urlFix::fixUrls) // fix again after potential redirect
-            .map { source.withUrl(it) }
+            else MaybeTransformer { it.map { url -> RedirectFixer.RedirectResult(url, completed = false) } })
+            .map { RedirectOutcome(it.url.toString(), it.completed) }
+            .toSingle(RedirectOutcome(originalUrl, completed = false)) // fall-back to original data if anything goes wrong
+            .map { outcome -> outcome.copy(url = urlFix.fixUrls(outcome.url)) } // fix again after potential redirect
+            .map { outcome -> source.withUrl(outcome.url) to outcome.completed }
             .compose(schedulingStrategy.forSingle())
-            .subscribe { intent ->
+            .subscribe { (intent, unshortened) ->
                 intent.component = ComponentName(this, ResolverActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
-                intent.putExtra(EXTRA_UNSHORT, unshorten)
+                intent.putExtra(EXTRA_UNSHORT, unshortened)
                 startActivity(intent)
                 finish()
             }
     }
 
-    private val redirectTransformer = MaybeTransformer<HttpUrl, HttpUrl> { source ->
+    private val redirectTransformer = MaybeTransformer<HttpUrl, RedirectFixer.RedirectResult> { source ->
         source.flatMap { httpUrl ->
             redirectFixer
-                .followRedirects(httpUrl)
+                .resolveRedirects(httpUrl)
                 .toMaybe()
         }
     }
+
+    private data class RedirectOutcome(
+        val url: String,
+        val completed: Boolean
+    )
 
     override fun onDestroy() {
         disposable?.dispose()

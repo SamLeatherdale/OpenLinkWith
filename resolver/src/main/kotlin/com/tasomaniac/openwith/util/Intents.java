@@ -15,7 +15,7 @@ public class Intents {
 
     public static void startActivityFixingIntent(Context context, Intent intent)
             throws SecurityException, ActivityNotFoundException {
-        context.startActivity(IntentFixer.fixIntents(context, intent));
+        context.startActivity(intent);
     }
 
     private Intents() {

@@ -7,6 +7,7 @@ import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
 import okhttp3.OkHttpClient
 import okhttp3.Request
+import okhttp3.Response
 import java.io.IOException
 import java.util.concurrent.TimeUnit.SECONDS
 import javax.inject.Inject
@@ -14,11 +15,17 @@ import javax.inject.Inject
 class RedirectFixer(
     client: OkHttpClient,
     private val scheduling: SchedulingStrategy,
-    private val timeoutInSec: Int
+    private val timeoutInSec: Int,
+    private val maxRedirects: Int = DEFAULT_MAX_REDIRECTS
 ) {
 
     @Inject
-    constructor(client: OkHttpClient, scheduling: SchedulingStrategy) : this(client, scheduling, DEFAULT_TIMEOUT_IN_SEC)
+    constructor(client: OkHttpClient, scheduling: SchedulingStrategy) : this(
+        client,
+        scheduling,
+        DEFAULT_TIMEOUT_IN_SEC,
+        DEFAULT_MAX_REDIRECTS
+    )
 
     private val client = client.newBuilder()
         .connectTimeout(2, SECONDS)
@@ -28,40 +35,132 @@ class RedirectFixer(
         .followSslRedirects(false)
         .build()
 
-    private var call: Call? = null
+    @Volatile private var call: Call? = null
     @Volatile private var lastUrl: HttpUrl? = null
 
-    fun followRedirects(url: HttpUrl): Single<HttpUrl> {
+    data class RedirectResult(
+        val url: HttpUrl,
+        val completed: Boolean
+    )
+
+    fun followRedirects(url: HttpUrl): Single<HttpUrl> =
+        resolveRedirects(url).map(RedirectResult::url)
+
+    fun resolveRedirects(url: HttpUrl): Single<RedirectResult> {
         this.lastUrl = url
         return Single
             .fromCallable { doFollowRedirects(url) }
             .timeout(timeoutInSec.toLong(), SECONDS)
             .doOnError { call?.cancel() }
-            .onErrorReturn { lastUrl }
+            .onErrorReturn { RedirectResult(lastUrl ?: url, completed = false) }
             .doOnDispose { call?.cancel() }
             .compose(scheduling.forSingle())
     }
 
-    private fun doFollowRedirects(url: HttpUrl): HttpUrl =
-        fetchLocationHeader(url)?.toHttpUrlOrNull()
-            ?.let {
-                lastUrl = it
-                doFollowRedirects(it)
-            } ?: url
+    private fun doFollowRedirects(startUrl: HttpUrl): RedirectResult {
+        val visited = mutableSetOf<HttpUrl>()
+        var currentUrl = startUrl
+        var redirectsFollowed = 0
 
-    private fun fetchLocationHeader(url: HttpUrl): String? {
+        while (redirectsFollowed < maxRedirects && visited.add(currentUrl)) {
+            val unwrapped = unwrapKnownRedirect(currentUrl)
+            if (unwrapped != null) {
+                currentUrl = unwrapped
+                lastUrl = currentUrl
+                redirectsFollowed++
+                continue
+            }
+
+            when (val step = fetchNextUrl(currentUrl)) {
+                is RedirectStep.Next -> {
+                    currentUrl = step.url
+                    lastUrl = currentUrl
+                    redirectsFollowed++
+                }
+                RedirectStep.Done -> return RedirectResult(currentUrl, completed = true)
+                RedirectStep.Error -> return RedirectResult(currentUrl, completed = false)
+            }
+        }
+
+        return RedirectResult(currentUrl, completed = true)
+    }
+
+    internal fun unwrapKnownRedirect(url: HttpUrl): HttpUrl? {
+        if (url.encodedPath == "/url" && (url.host == "google.com" || url.host == "www.google.com")) {
+            return url.queryParameter("q")?.toHttpUrlOrNull()
+        }
+        return null
+    }
+
+    private fun fetchNextUrl(url: HttpUrl): RedirectStep {
         val call = client.newCall(request(url))
         this.call = call
         return try {
-            call.execute().use { it.header("Location") }
+            call.execute().use { response ->
+                val nextUrl = when {
+                    response.isRedirect -> response.header("Location")?.let { url.resolve(it) }
+                    response.isSuccessful -> extractMetaRefreshUrl(url, response)
+                    else -> null
+                }
+                if (nextUrl != null) RedirectStep.Next(nextUrl) else RedirectStep.Done
+            }
         } catch (ignored: IOException) {
-            null
+            RedirectStep.Error
         }
     }
 
+    private fun extractMetaRefreshUrl(baseUrl: HttpUrl, response: Response): HttpUrl? {
+        val contentType = response.header("Content-Type") ?: return null
+        if (!contentType.contains("text/html", ignoreCase = true)) {
+            return null
+        }
+        val bodyPrefix = try {
+            response.peekBody(MAX_META_REFRESH_BYTES).string()
+        } catch (ignored: IOException) {
+            return null
+        }
+        for (metaMatch in META_TAG_REGEX.findAll(bodyPrefix)) {
+            val tag = metaMatch.value
+            val httpEquiv = HTTP_EQUIV_REGEX.firstNonEmptyGroup(tag)
+            if (!"refresh".equals(httpEquiv, ignoreCase = true)) continue
+            val content = CONTENT_ATTR_REGEX.firstNonEmptyGroup(tag) ?: continue
+            val target = META_REFRESH_URL_REGEX.firstNonEmptyGroup(content)
+                ?.trim()
+                ?.replace("&amp;", "&")
+                ?: continue
+            return baseUrl.resolve(target)
+        }
+        return null
+    }
+
+    private fun Regex.firstNonEmptyGroup(input: CharSequence): String? =
+        find(input)?.groupValues?.drop(1)?.firstOrNull { it.isNotEmpty() }
+
     private fun request(httpUrl: HttpUrl) = Request.Builder().url(httpUrl).build()
+
+    private sealed class RedirectStep {
+        data class Next(val url: HttpUrl) : RedirectStep()
+        object Done : RedirectStep()
+        object Error : RedirectStep()
+    }
 
     companion object {
         private const val DEFAULT_TIMEOUT_IN_SEC = 5
+        private const val DEFAULT_MAX_REDIRECTS = 10
+        private const val MAX_META_REFRESH_BYTES = 8L * 1024L
+
+        private val META_TAG_REGEX = Regex("<meta\\b[^>]*>", RegexOption.IGNORE_CASE)
+        private val HTTP_EQUIV_REGEX = Regex(
+            "http-equiv\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+            RegexOption.IGNORE_CASE
+        )
+        private val CONTENT_ATTR_REGEX = Regex(
+            "content\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+            RegexOption.IGNORE_CASE
+        )
+        private val META_REFRESH_URL_REGEX = Regex(
+            "url\\s*=\\s*(?:\"([^\"]+)\"|'([^']+)'|(.+))",
+            RegexOption.IGNORE_CASE
+        )
     }
 }
