@@ -19,15 +19,15 @@
   <string name="empty_resolver_activity">No other application found to handle the URL.</string>
   <string name="warning_open_link_with_name">Opening link with %s.</string>
 
-  <string name="pref_title_maintenance">Life-support mode 🛟</string>
-  <string name="maintenance_mode_banner">This app is in life-support mode. Tap for details and alternatives.</string>
-  <string name="maintenance_mode_message">This app is in life-support mode. It will continue to be updated for new Android versions, but bug fixes or new features will not be added.\n\nI recommend switching to one of the excellent maintained open source apps below:</string>
+  <string name="pref_title_maintenance" tools:ignore="MissingTranslation">Life-support mode 🛟</string>
+  <string name="maintenance_mode_banner" tools:ignore="MissingTranslation">This app is in life-support mode. Tap for details and alternatives.</string>
+  <string name="maintenance_mode_message" tools:ignore="MissingTranslation">This app is in life-support mode. It will continue to be updated for new Android versions, but bug fixes or new features will not be added.\n\nI recommend switching to one of the excellent maintained open source apps below:</string>
   <string name="maintenance_app_urlcheck_title" translatable="false">URLCheck</string>
-  <string name="maintenance_app_urlcheck_summary">Check and open links safely</string>
+  <string name="maintenance_app_urlcheck_summary" tools:ignore="MissingTranslation">Check and open links safely</string>
   <string name="maintenance_app_linksheet_title" translatable="false">LinkSheet</string>
-  <string name="maintenance_app_linksheet_summary">Modern open-source link handler</string>
+  <string name="maintenance_app_linksheet_summary" tools:ignore="MissingTranslation">Modern open-source link handler</string>
   <string name="maintenance_app_sidestep_title" translatable="false">Sidestep</string>
-  <string name="maintenance_app_sidestep_summary">Redirect social links to alternative frontends</string>
+  <string name="maintenance_app_sidestep_summary" tools:ignore="MissingTranslation">Redirect social links to alternative frontends</string>
 
   <string name="pref_title_general">General</string>
 
@@ -62,7 +62,7 @@
   <string name="pref_title_ask_for_rating">If you enjoy Open Link With, would you mind taking a minute to rate it? Thanks for the support!</string>
   <string name="ask_for_rating_feedback">Feedback?</string>
   <string name="ask_for_rating_feedback_message">Would you like to give me more details?</string>
-  <string name="ask_for_rating_feedback_email_subject">Feedback for Open Link With</string>
+  <string name="ask_for_rating_feedback_email_subject" tools:ignore="UnusedResources">Feedback for Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Rate</string>
   <string name="ask_for_rating_rating_message">Please find “Rate this app” section in Play Store to give a rating.\n\nThanks for the support! 🎉</string>
 
