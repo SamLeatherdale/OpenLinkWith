@@ -3,7 +3,6 @@ package com.tasomaniac.openwith.resolver
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.pm.ResolveInfo
 import com.tasomaniac.openwith.BuildConfig
 import com.tasomaniac.openwith.extensions.isHttp
 import com.tasomaniac.openwith.rx.SchedulingStrategy
@@ -49,7 +48,10 @@ internal class IntentResolver @Inject constructor(
             .subscribe({ data ->
                 result = data
                 listener.onIntentResolved(data)
-            }, Timber::e)
+            }, { error ->
+                Timber.e(error)
+                listener.onIntentResolved(EMPTY_RESULT)
+            })
     }
 
     fun release() {
@@ -68,7 +70,10 @@ internal class IntentResolver @Inject constructor(
 
         callerPackage.removeFrom(currentResolveList)
 
-        val resolved = groupResolveList(currentResolveList)
+        if (currentResolveList.isEmpty()) {
+            return EMPTY_RESULT
+        }
+        val resolved = resolveListGrouper.groupResolveList(currentResolveList, lastChosenComponent)
         return IntentResolverResult(
             resolved,
             resolveListGrouper.filteredItem,
@@ -76,12 +81,8 @@ internal class IntentResolver @Inject constructor(
         )
     }
 
-    private fun groupResolveList(currentResolveList: List<ResolveInfo>): List<DisplayActivityInfo> {
-        return if (currentResolveList.isEmpty()) {
-            emptyList()
-        } else {
-            resolveListGrouper.groupResolveList(currentResolveList, lastChosenComponent)
-        }
+    companion object {
+        private val EMPTY_RESULT = IntentResolverResult(emptyList(), null, false)
     }
 
     interface Listener {
