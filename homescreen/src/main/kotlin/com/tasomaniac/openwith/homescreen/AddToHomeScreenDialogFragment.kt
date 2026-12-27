@@ -44,8 +44,8 @@ class AddToHomeScreenDialogFragment : DaggerAppCompatDialogFragment() {
     private val intent: Intent
         get() = requireArguments().getParcelable(KEY_INTENT)!!
 
-    private val positiveButton: Button
-        get() = (dialog as AlertDialog).getButton(DialogInterface.BUTTON_POSITIVE)
+    private val positiveButton: Button?
+        get() = (dialog as? AlertDialog)?.getButton(DialogInterface.BUTTON_POSITIVE)
 
     override fun onStart() {
         super.onStart()
@@ -60,7 +60,9 @@ class AddToHomeScreenDialogFragment : DaggerAppCompatDialogFragment() {
                     hideProgressBar()
                     if (title != null && titleView.text.isEmpty()) {
                         titleView.post {
-                            titleView.append(title)
+                            if (isAdded && dialog != null) {
+                                titleView.append(title)
+                            }
                         }
                     }
                 },
@@ -71,7 +73,9 @@ class AddToHomeScreenDialogFragment : DaggerAppCompatDialogFragment() {
         titleView.setOnEditorActionListener { _, actionId, _ ->
             when (actionId) {
                 EditorInfo.IME_ACTION_GO -> {
-                    createShortcutAndHandleError()
+                    if (titleView.text.isNotBlank()) {
+                        createShortcutAndHandleError()
+                    }
                     true
                 }
                 else -> false
@@ -119,7 +123,7 @@ class AddToHomeScreenDialogFragment : DaggerAppCompatDialogFragment() {
     }
 
     fun onTitleChanged(title: CharSequence) {
-        positiveButton.isEnabled = title.isNotEmpty()
+        positiveButton?.isEnabled = title.isNotBlank()
     }
 
     private fun createShortcutAndHandleError() {
@@ -130,9 +134,12 @@ class AddToHomeScreenDialogFragment : DaggerAppCompatDialogFragment() {
     }
 
     @Suppress("TooGenericExceptionCaught")
-    private fun createShortcut(): Boolean {
+    internal fun createShortcut(): Boolean {
         val id = intent.dataString!! + activityToAdd.packageName()
-        val label = titleView.text.toString()
+        val label = titleView.text.toString().trim()
+        if (label.isEmpty()) {
+            return false
+        }
 
         fun createShortcutWith(icon: IconCompat): Boolean {
             val shortcut = ShortcutInfoCompat.Builder(requireContext(), id)
@@ -150,7 +157,12 @@ class AddToHomeScreenDialogFragment : DaggerAppCompatDialogFragment() {
         } catch (e: Exception) {
             // This method started to fire android.os.TransactionTooLargeException
             Timber.e(e, "Exception while adding shortcut")
-            createShortcutWith(createSimpleIcon())
+            try {
+                createShortcutWith(createSimpleIcon())
+            } catch (fallback: Exception) {
+                Timber.e(fallback, "Exception while adding shortcut with fallback icon")
+                false
+            }
         }
     }
 

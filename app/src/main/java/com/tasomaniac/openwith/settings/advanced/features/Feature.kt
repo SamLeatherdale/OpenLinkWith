@@ -63,4 +63,6 @@ enum class Feature(
     )
 }
 
-fun String.toFeature() = Feature.values().find { it.prefKey == this }!!
+fun String.toFeatureOrNull() = Feature.values().find { it.prefKey == this }
+
+fun String.toFeature() = toFeatureOrNull()!!

@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.core.app.ShareCompat;
 
 import com.tasomaniac.openwith.data.Analytics;
+import com.tasomaniac.openwith.extensions.ContextKt;
 import com.tasomaniac.openwith.redirect.RedirectFixActivity;
 import com.tasomaniac.openwith.resolver.DisplayActivityInfo;
 import com.tasomaniac.openwith.resolver.ResolverActivity;
@@ -37,7 +38,7 @@ public class AddToHomeScreen extends DaggerAppCompatActivity {
                     .putExtra(ResolverActivity.EXTRA_ADD_TO_HOME_SCREEN, true);
             startActivityForResult(intent, REQUEST_CODE);
         } else {
-            Toast.makeText(this, R.string.error_invalid_url, Toast.LENGTH_SHORT).show();
+            ContextKt.showSafeToast(this, R.string.error_invalid_url, Toast.LENGTH_SHORT);
         }
     }
 

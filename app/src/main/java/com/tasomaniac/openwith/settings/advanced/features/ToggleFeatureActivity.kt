@@ -42,7 +42,11 @@ class ToggleFeatureActivity : DaggerAppCompatActivity() {
             insets
         }
 
-        val feature = intent.featureKey.toFeature()
+        val feature = intent.featureKeyOrNull?.toFeatureOrNull()
+        if (feature == null) {
+            finish()
+            return
+        }
         setupInitialState(feature)
         setupToggle(feature)
         setupTitle(feature)
@@ -97,6 +101,9 @@ class ToggleFeatureActivity : DaggerAppCompatActivity() {
     companion object {
 
         private const val FEATURE = "FEATURE"
+
+        private val Intent.featureKeyOrNull: String?
+            get() = getStringExtra(FEATURE)
 
         private var Intent.featureKey: String
             get() = requireNotNull(getStringExtra(FEATURE))

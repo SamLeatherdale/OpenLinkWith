@@ -41,6 +41,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.tasomaniac.openwith.HeaderAdapter;
 import com.tasomaniac.openwith.SimpleTextViewHolder;
+import com.tasomaniac.openwith.extensions.ContextKt;
 
 import javax.annotation.Nullable;
 import javax.inject.Inject;
@@ -104,6 +105,10 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
         ResolverDrawerLayout contentPanel = findViewById(R.id.contentPanel);
         View resolverList = findViewById(R.id.resolver_list);
         View buttonBar = findViewById(R.id.button_bar);
+        if (contentPanel == null || resolverList == null || buttonBar == null) {
+            finish();
+            return;
+        }
         listBasePaddingBottom = resolverList.getPaddingBottom();
         buttonBarBasePaddingBottom = buttonBar.getPaddingBottom();
         final int basePanelPaddingLeft = contentPanel.getPaddingLeft();
@@ -293,7 +298,7 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
         ClipData clip = ClipData.newPlainText("link", text);
         clipboard.setPrimaryClip(clip);
 
-        Toast.makeText(this, "Copied to clipboard", Toast.LENGTH_SHORT).show();
+        ContextKt.showSafeToast(this, "Copied to clipboard", Toast.LENGTH_SHORT);
     }
 
     @Override
@@ -320,7 +325,7 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
 
     @Override
     public void toast(@StringRes int titleRes) {
-        Toast.makeText(this, titleRes, Toast.LENGTH_LONG).show();
+        ContextKt.showSafeToast(this, titleRes, Toast.LENGTH_LONG);
     }
 
     @Override

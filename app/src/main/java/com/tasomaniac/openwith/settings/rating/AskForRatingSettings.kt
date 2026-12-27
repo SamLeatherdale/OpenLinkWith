@@ -1,11 +1,10 @@
 package com.tasomaniac.openwith.settings.rating
 
-import android.content.Intent
 import androidx.appcompat.app.AlertDialog
-import androidx.core.net.toUri
 import androidx.preference.PreferenceCategory
 import com.tasomaniac.openwith.R
 import com.tasomaniac.openwith.data.Analytics
+import com.tasomaniac.openwith.extensions.openUrlSafely
 import com.tasomaniac.openwith.settings.Settings
 import com.tasomaniac.openwith.settings.SettingsFragment
 import com.tasomaniac.openwith.settings.other.Contact
@@ -55,7 +54,7 @@ class AskForRatingSettings @Inject constructor(
                 analytics.sendEvent("AskForRating", "Dialog", "Play Store")
             }
             .setOnDismissListener {
-                context.startActivity(STORE_INTENT)
+                context.openUrlSafely(STORE_URL)
                 condition.alreadyShown = true
                 remove()
             }
@@ -83,17 +82,17 @@ class AskForRatingSettings @Inject constructor(
     }
 
     private fun remove() {
-        removePreference(preferenceCategory!!)
-        preferenceCategory = null
+        preferenceCategory?.let {
+            removePreference(it)
+            preferenceCategory = null
+        }
     }
 
     private fun isNotDisplayed() = preferenceCategory == null
 
     companion object {
-        private val STORE_INTENT = Intent(
-            Intent.ACTION_VIEW,
-            "https://play.google.com/store/apps/details?id=com.samleatherdale.openwith".toUri()
-        )
+        private const val STORE_URL =
+            "https://play.google.com/store/apps/details?id=com.samleatherdale.openwith"
         private const val GOOD_RATING = 4
     }
 }

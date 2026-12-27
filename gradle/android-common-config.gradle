@@ -41,6 +41,12 @@ android {
         checkDependencies = true
     }
 
+    testOptions {
+        unitTests {
+            includeAndroidResources = true
+        }
+    }
+
     sourceSets {
         // Built-in Kotlin rejects treating this folder as a Java source root for .kt files,
         // but resolver/homescreen still keep .java sources under src/main/kotlin.

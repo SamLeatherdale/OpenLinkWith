@@ -23,7 +23,7 @@ jobs:
           java-version-file: .java-version
       - uses: gradle/actions/setup-gradle@v6.5.0
       - run: .github/scripts/lint-changelog.sh
-      - run: ./gradlew :app:lintFlossDebug :app:testFlossDebugUnitTest :resolver:testDebugUnitTest :redirect:testDebugUnitTest
+      - run: ./gradlew :app:lintFlossDebug :app:testFlossDebugUnitTest :base:testDebugUnitTest :resolver:testDebugUnitTest :redirect:testDebugUnitTest :homescreen:testDebugUnitTest :intro-lib:testDebugUnitTest
       - name: Upload test and lint results
         if: always()
         uses: actions/upload-artifact@v7.0.2

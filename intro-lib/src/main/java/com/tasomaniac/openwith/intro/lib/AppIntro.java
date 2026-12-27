@@ -12,7 +12,6 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentActivity;
-import androidx.viewpager.widget.ViewPager;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
@@ -119,11 +118,10 @@ public abstract class AppIntro extends DaggerAppCompatActivity {
     @Override
     public boolean onKeyDown(int code, KeyEvent event) {
         if (code == KeyEvent.KEYCODE_ENTER || code == KeyEvent.KEYCODE_BUTTON_A || code == KeyEvent.KEYCODE_DPAD_CENTER) {
-            ViewPager vp = this.findViewById(R.id.view_pager);
-            if (vp.getCurrentItem() == vp.getAdapter().getCount() - 1) {
+            if (pager.getCurrentItem() >= numberOfPages - 1) {
                 onDonePressed();
             } else {
-                vp.setCurrentItem(vp.getCurrentItem() + 1);
+                pager.setCurrentItem(pager.getCurrentItem() + 1);
             }
             return false;
         }

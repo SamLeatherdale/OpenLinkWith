@@ -1,11 +1,10 @@
 package com.tasomaniac.openwith.settings.other
 
-import android.content.Intent
-import androidx.core.net.toUri
 import androidx.preference.Preference
 import com.tasomaniac.openwith.BuildConfig
 import com.tasomaniac.openwith.R
 import com.tasomaniac.openwith.data.Analytics
+import com.tasomaniac.openwith.extensions.openUrlSafely
 import com.tasomaniac.openwith.settings.Settings
 import com.tasomaniac.openwith.settings.SettingsFragment
 import javax.inject.Inject
@@ -56,9 +55,6 @@ class OtherSettings @Inject constructor(
     }
 
     private fun startViewSource() {
-        val intent = Intent(Intent.ACTION_VIEW, "https://github.com/SamLeatherdale/openlinkwith".toUri())
-        if (intent.resolveActivity(context.packageManager) != null) {
-            context.startActivity(intent)
-        }
+        context.openUrlSafely("https://github.com/SamLeatherdale/openlinkwith")
     }
 }

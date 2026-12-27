@@ -10,6 +10,7 @@ import com.tasomaniac.openwith.rx.SchedulingStrategy
 import io.reactivex.Observable
 import io.reactivex.disposables.Disposable
 import io.reactivex.disposables.Disposables
+import timber.log.Timber
 import javax.inject.Inject
 
 internal class IntentResolver @Inject constructor(
@@ -45,10 +46,10 @@ internal class IntentResolver @Inject constructor(
         disposable = Observable
             .fromCallable { doResolve() }
             .compose(schedulingStrategy.forObservable())
-            .subscribe { data ->
+            .subscribe({ data ->
                 result = data
                 listener.onIntentResolved(data)
-            }
+            }, Timber::e)
     }
 
     fun release() {
@@ -59,7 +60,7 @@ internal class IntentResolver @Inject constructor(
         val flag = PackageManager.MATCH_ALL
         val currentResolveList = ArrayList(packageManager.queryIntentActivities(sourceIntent, flag))
         currentResolveList.removeAll {
-            it.activityInfo.packageName == BuildConfig.APPLICATION_ID
+            it.activityInfo.packageName == BuildConfig.APPLICATION_ID || !it.activityInfo.exported
         }
         if (sourceIntent.isHttp()) {
             browserHandlerFactory.create(currentResolveList).handleBrowsers()
