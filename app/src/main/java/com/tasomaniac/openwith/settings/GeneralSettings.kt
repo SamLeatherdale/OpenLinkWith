@@ -6,7 +6,6 @@ import android.content.SharedPreferences
 import com.tasomaniac.openwith.R
 import com.tasomaniac.openwith.browser.BrowserPreferences
 import com.tasomaniac.openwith.browser.PreferredBrowserActivity
-import com.tasomaniac.openwith.data.Analytics
 import com.tasomaniac.openwith.preferred.PreferredAppsActivity
 import com.tasomaniac.openwith.translations.R.string
 import javax.inject.Inject
@@ -14,8 +13,7 @@ import javax.inject.Inject
 class GeneralSettings @Inject constructor(
     fragment: SettingsFragment,
     private val sharedPreferences: SharedPreferences,
-    private val browserPreferences: BrowserPreferences,
-    private val analytics: Analytics
+    private val browserPreferences: BrowserPreferences
 ) : Settings(fragment),
     SharedPreferences.OnSharedPreferenceChangeListener {
 
@@ -25,7 +23,6 @@ class GeneralSettings @Inject constructor(
 
         findPreference(R.string.pref_key_preferred).setOnPreferenceClickListener {
             startActivity<PreferredAppsActivity>()
-            analytics.sendEvent("Preference", "Item Click", it.key)
             true
         }
 
@@ -33,7 +30,6 @@ class GeneralSettings @Inject constructor(
         browser.summary = browserPreferences.mode.toBrowserSummary()
         browser.setOnPreferenceClickListener {
             startActivity<PreferredBrowserActivity>()
-            analytics.sendEvent("Preference", "Item Click", it.key)
             true
         }
     }

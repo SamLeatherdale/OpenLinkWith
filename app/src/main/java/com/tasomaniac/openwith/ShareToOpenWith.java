@@ -40,8 +40,6 @@ public class ShareToOpenWith extends DaggerActivity {
         String foundUrl = extractUrlFrom(getIntent(), reader);
 
         if (foundUrl != null) {
-            trackLinkOpen();
-
             String callerPackage = callerPackageExtractor.get().extract();
             Intent intent = RedirectFixActivity.createIntent(this, foundUrl)
                     .putExtra(ShareCompat.EXTRA_CALLING_PACKAGE, callerPackage);
@@ -50,18 +48,6 @@ public class ShareToOpenWith extends DaggerActivity {
             ContextKt.showSafeToast(this, R.string.error_invalid_url, Toast.LENGTH_SHORT);
         }
         finish();
-    }
-
-    private void trackLinkOpen() {
-        analytics.sendEvent(
-                "Open Link",
-                "Set as browser",
-                Boolean.toString(isSetAsBrowser(getIntent()))
-        );
-    }
-
-    private static boolean isSetAsBrowser(Intent intent) {
-        return intent.getData() != null;
     }
 
 }

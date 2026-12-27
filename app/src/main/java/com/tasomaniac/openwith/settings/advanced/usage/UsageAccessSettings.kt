@@ -7,7 +7,6 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.preference.Preference
 import com.tasomaniac.openwith.R
-import com.tasomaniac.openwith.data.Analytics
 import com.tasomaniac.openwith.data.prefs.BooleanPreference
 import com.tasomaniac.openwith.data.prefs.UsageAccess
 import com.tasomaniac.openwith.extensions.restart
@@ -21,7 +20,6 @@ import javax.inject.Inject
 
 class UsageAccessSettings @Inject constructor(
     @param:UsageAccess private val usageAccessPref: BooleanPreference,
-    private val analytics: Analytics,
     private val schedulingStrategy: SchedulingStrategy,
     fragment: SettingsFragment
 ) : Settings(fragment) {
@@ -45,12 +43,6 @@ class UsageAccessSettings @Inject constructor(
 
         if (usageAccessPref.get() != usageAccessGiven) {
             usageAccessPref.set(usageAccessGiven)
-
-            analytics.sendEvent(
-                "Usage Access",
-                "Access Given",
-                usageAccessGiven.toString()
-            )
         }
     }
 
@@ -81,7 +73,6 @@ class UsageAccessSettings @Inject constructor(
             preference.setSummary(string.error_usage_access_not_found)
         }
 
-        analytics.sendEvent("Preference", "Item Click", preference.key)
         return true
     }
 

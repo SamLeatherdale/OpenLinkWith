@@ -3,6 +3,8 @@ package com.tasomaniac.openwith.extensions
 import android.annotation.SuppressLint
 import android.content.Intent
 import androidx.core.app.ShareCompat
+import java.util.Collections
+import java.util.IdentityHashMap
 import java.util.regex.Pattern
 
 @Suppress("MaxLineLength")
@@ -38,6 +40,103 @@ fun redactUrls(message: String): String =
         } else {
             "${match.groupValues[2].lowercase()}:[redacted]"
         }
+    }
+
+private const val MAX_CAUSE_DEPTH = 16
+
+private class RedactedException(
+    message: String,
+    cause: Throwable?,
+    stackTrace: Array<StackTraceElement>
+) : RuntimeException(message, cause) {
+    init {
+        try {
+            this.stackTrace = stackTrace
+        } catch (_: Throwable) {
+            // Leave empty stack trace if copying fails in an error handler.
+        }
+    }
+
+    override fun fillInStackTrace(): Throwable = this
+}
+
+fun sanitizeThrowable(throwable: Throwable): Throwable {
+    return try {
+        val chain = ArrayList<Throwable>()
+        val visited = Collections.newSetFromMap(IdentityHashMap<Throwable, Boolean>())
+        var current: Throwable? = throwable
+        var needsRedaction = false
+        var truncated = false
+
+        while (current != null) {
+            if (!visited.add(current)) {
+                needsRedaction = true
+                break
+            }
+            if (chain.size >= MAX_CAUSE_DEPTH) {
+                needsRedaction = true
+                truncated = true
+                break
+            }
+            chain.add(current)
+            val msg = current.message
+            if ((msg != null && redactUrls(msg) != msg) || hasUrlInSuppressed(current)) {
+                needsRedaction = true
+            }
+            current = current.cause
+        }
+
+        if (!needsRedaction) {
+            return throwable
+        }
+
+        var sanitizedCause: Throwable? = if (truncated) {
+            RedactedException("Cause chain truncated after $MAX_CAUSE_DEPTH entries", null, emptyArray())
+        } else {
+            null
+        }
+
+        for (i in chain.size - 1 downTo 0) {
+            val original = chain[i]
+            val className = original.javaClass.name
+            val redactedMessage = original.message?.let(::redactUrls)
+            val combinedMessage = if (redactedMessage != null) "$className: $redactedMessage" else className
+            sanitizedCause = RedactedException(combinedMessage, sanitizedCause, safeStackTrace(original))
+        }
+        sanitizedCause ?: RedactedException("Exception redacted", null, emptyArray())
+    } catch (_: Throwable) {
+        val className = try {
+            throwable.javaClass.name
+        } catch (_: Throwable) {
+            "Throwable"
+        }
+        RedactedException("Unredacted exception suppressed ($className)", null, safeStackTrace(throwable))
+    }
+}
+
+private fun hasUrlInSuppressed(root: Throwable): Boolean {
+    val initial = root.suppressed
+    if (initial.isEmpty()) return false
+    val stack = ArrayDeque<Throwable>()
+    val seen = Collections.newSetFromMap(IdentityHashMap<Throwable, Boolean>())
+    initial.forEach(stack::addLast)
+    while (stack.isNotEmpty()) {
+        val item = stack.removeLast()
+        if (!seen.add(item)) continue
+        if (seen.size > MAX_CAUSE_DEPTH) return true
+        val msg = item.message
+        if (msg != null && redactUrls(msg) != msg) return true
+        item.cause?.let(stack::addLast)
+        item.suppressed.forEach(stack::addLast)
+    }
+    return false
+}
+
+private fun safeStackTrace(throwable: Throwable): Array<StackTraceElement> =
+    try {
+        throwable.stackTrace ?: emptyArray()
+    } catch (_: Throwable) {
+        emptyArray()
     }
 
 fun Intent.extractUrlFrom(reader: ShareCompat.IntentReader): String? {
