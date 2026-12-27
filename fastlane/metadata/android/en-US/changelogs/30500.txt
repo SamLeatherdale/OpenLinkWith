@@ -1,0 +1,3 @@
+Add support for Android 17 (API 37).
+
+Replace the Keep Android Open banner with an always-shown life-support mode warning banner that opens the recommended alternatives dialog.
