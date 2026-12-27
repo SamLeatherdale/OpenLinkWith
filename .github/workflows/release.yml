@@ -31,6 +31,20 @@ jobs:
           FASTLANE_IAM_KEY_JSON: ${{ secrets.FASTLANE_IAM_KEY_JSON }}
           GRADLE_RELEASE_KEYSTORE: ${{ secrets.GRADLE_RELEASE_KEYSTORE }}
           GRADLE_RELEASE_SIGNING: ${{ secrets.GRADLE_RELEASE_SIGNING }}
+      - name: Verify required Play release inputs
+        env:
+          IS_DRY_RUN: ${{ inputs.dry_run == true }}
+        run: |
+          for file in app/google-services.json gradle/release.keystore gradle/release.signing; do
+            if [ ! -s "$file" ]; then
+              echo "Missing or empty required file: $file" >&2
+              exit 1
+            fi
+          done
+          if [ "$IS_DRY_RUN" != "true" ] && [ ! -s "fastlane/iam-key.json" ]; then
+            echo "Missing or empty required file: fastlane/iam-key.json" >&2
+            exit 1
+          fi
       - id: check
         name: Check Play track for pending release
         if: inputs.dry_run != true
