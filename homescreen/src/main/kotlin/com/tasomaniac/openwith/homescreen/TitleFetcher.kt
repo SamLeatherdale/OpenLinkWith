@@ -40,7 +40,7 @@ class TitleFetcher @Inject constructor(private val client: OkHttpClient) {
                     }
                     if (!response.isSuccessful) {
                         response.close()
-                        Timber.tag("Network").e("Fail with response: %s", response)
+                        Timber.tag("Network").e("Fail with response code: %d", response.code)
                         onFailure()
                     } else {
                         val body = response.body

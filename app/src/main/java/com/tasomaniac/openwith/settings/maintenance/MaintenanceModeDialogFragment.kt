@@ -3,15 +3,14 @@ package com.tasomaniac.openwith.settings.maintenance
 import android.annotation.SuppressLint
 import android.app.Dialog
 import android.content.Context
-import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDialogFragment
-import androidx.core.net.toUri
 import com.tasomaniac.openwith.BuildConfig
 import com.tasomaniac.openwith.R
 import com.tasomaniac.openwith.data.Analytics
+import com.tasomaniac.openwith.extensions.openUrlSafely
 import com.tasomaniac.openwith.translations.R.string
 import dagger.android.support.AndroidSupportInjection
 import javax.inject.Inject
@@ -51,10 +50,7 @@ class MaintenanceModeDialogFragment : AppCompatDialogFragment() {
     }
 
     private fun openUrl(url: String) {
-        val intent = Intent(Intent.ACTION_VIEW, url.toUri())
-        if (intent.resolveActivity(requireContext().packageManager) != null) {
-            startActivity(intent)
-        }
+        requireContext().openUrlSafely(url)
     }
 
     companion object {

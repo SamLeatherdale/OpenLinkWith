@@ -3,13 +3,13 @@ package com.tasomaniac.openwith.resolver
 import android.content.ComponentName
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.content.pm.ResolveInfo
 import com.tasomaniac.openwith.BuildConfig
 import com.tasomaniac.openwith.extensions.isHttp
 import com.tasomaniac.openwith.rx.SchedulingStrategy
 import io.reactivex.Observable
 import io.reactivex.disposables.Disposable
 import io.reactivex.disposables.Disposables
+import timber.log.Timber
 import javax.inject.Inject
 
 internal class IntentResolver @Inject constructor(
@@ -42,13 +42,17 @@ internal class IntentResolver @Inject constructor(
     }
 
     fun resolve() {
+        disposable.dispose()
         disposable = Observable
             .fromCallable { doResolve() }
             .compose(schedulingStrategy.forObservable())
-            .subscribe { data ->
+            .subscribe({ data ->
                 result = data
                 listener.onIntentResolved(data)
-            }
+            }, { error ->
+                Timber.e(error)
+                listener.onIntentResolved(EMPTY_RESULT)
+            })
     }
 
     fun release() {
@@ -58,16 +62,19 @@ internal class IntentResolver @Inject constructor(
     private fun doResolve(): IntentResolverResult {
         val flag = PackageManager.MATCH_ALL
         val currentResolveList = ArrayList(packageManager.queryIntentActivities(sourceIntent, flag))
-        currentResolveList.removeAll {
-            it.activityInfo.packageName == BuildConfig.APPLICATION_ID
-        }
         if (sourceIntent.isHttp()) {
             browserHandlerFactory.create(currentResolveList).handleBrowsers()
+        }
+        currentResolveList.removeAll {
+            it.activityInfo.packageName == BuildConfig.APPLICATION_ID || !it.activityInfo.exported
         }
 
         callerPackage.removeFrom(currentResolveList)
 
-        val resolved = groupResolveList(currentResolveList)
+        if (currentResolveList.isEmpty()) {
+            return EMPTY_RESULT
+        }
+        val resolved = resolveListGrouper.groupResolveList(currentResolveList, lastChosenComponent)
         return IntentResolverResult(
             resolved,
             resolveListGrouper.filteredItem,
@@ -75,12 +82,8 @@ internal class IntentResolver @Inject constructor(
         )
     }
 
-    private fun groupResolveList(currentResolveList: List<ResolveInfo>): List<DisplayActivityInfo> {
-        return if (currentResolveList.isEmpty()) {
-            emptyList()
-        } else {
-            resolveListGrouper.groupResolveList(currentResolveList, lastChosenComponent)
-        }
+    companion object {
+        private val EMPTY_RESULT = IntentResolverResult(emptyList(), null, false)
     }
 
     interface Listener {

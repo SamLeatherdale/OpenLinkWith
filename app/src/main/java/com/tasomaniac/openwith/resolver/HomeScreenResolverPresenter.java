@@ -49,7 +49,7 @@ class HomeScreenResolverPresenter implements ResolverPresenter {
         @Override
         public void onIntentResolved(IntentResolverResult result) {
             if (result.isEmpty()) {
-                Timber.e("No app is found to handle url: %s", intentResolver.getSourceIntent().getDataString());
+                Timber.e("No app is found to handle scheme: %s", intentResolver.getSourceIntent().getScheme());
                 view.toast(R.string.empty_resolver_activity);
                 navigation.dismiss();
                 return;

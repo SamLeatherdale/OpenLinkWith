@@ -5,6 +5,7 @@ import android.content.ComponentName
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
+import androidx.core.app.ShareCompat
 import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -19,6 +20,7 @@ import io.reactivex.Single
 import io.reactivex.disposables.Disposable
 import okhttp3.HttpUrl
 import okhttp3.HttpUrl.Companion.toHttpUrlOrNull
+import timber.log.Timber
 import javax.inject.Inject
 
 class RedirectFixActivity : DaggerAppCompatActivity() {
@@ -69,12 +71,28 @@ class RedirectFixActivity : DaggerAppCompatActivity() {
             .map { outcome -> source.withUrl(outcome.url) to outcome.completed }
             .compose(schedulingStrategy.forSingle())
             .subscribe { (intent, unshortened) ->
+                if (isFinishing || isDestroyed) {
+                    return@subscribe
+                }
                 intent.component = ComponentName(this, ResolverActivity::class.java)
                 intent.addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT)
                 intent.putExtra(EXTRA_UNSHORT, unshortened)
-                startActivity(intent)
+                startResolver(intent)
                 finish()
             }
+    }
+
+    private fun startResolver(intent: Intent) {
+        try {
+            startActivity(intent)
+        } catch (e: RuntimeException) {
+            if (isFileDescriptorParcelError(e)) {
+                Timber.w(e, "Stripping foreign extras after file descriptor parcel error")
+                startActivity(stripForeignExtras(intent))
+            } else {
+                throw e
+            }
+        }
     }
 
     private val redirectTransformer = MaybeTransformer<HttpUrl, RedirectFixer.RedirectResult> { source ->
@@ -101,23 +119,74 @@ class RedirectFixActivity : DaggerAppCompatActivity() {
         fun createIntent(activity: Activity, foundUrl: String): Intent {
             val sourceIntent = activity.intent
             val uri = foundUrl.toUri()
-            // Only preserve MIME type for ACTION_VIEW intents; ACTION_SEND uses text/plain for the shared message body.
-            val preservedType = if (Intent.ACTION_VIEW == sourceIntent.action) sourceIntent.type else null
+            // Only preserve MIME type and extras for ACTION_VIEW intents; ACTION_SEND/PROCESS_TEXT/MAIN
+            // carry unrelated extras that can include file-descriptor-backed LazyValues on Android 16+.
+            val isViewIntent = Intent.ACTION_VIEW == sourceIntent.action
+            val preservedType = if (isViewIntent) sourceIntent.type else null
             return Intent(activity, RedirectFixActivity::class.java)
                 .putExtra(EXTRA_UNSHORT, false)
-                .putExtras(sourceIntent)
+                .apply {
+                    if (isViewIntent) {
+                        putExtras(sourceIntent)
+                    }
+                }
                 .setAction(Intent.ACTION_VIEW)
                 .setDataAndType(uri, preservedType)
                 .apply {
                     val uriFlags = sourceIntent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
                     if (uriFlags != 0) {
                         addFlags(uriFlags)
-                        if (Intent.ACTION_VIEW == sourceIntent.action) {
+                        if (isViewIntent) {
                             clipData = sourceIntent.clipData
                         }
                     }
                 }
         }
+
+        internal fun isFileDescriptorParcelError(throwable: Throwable): Boolean {
+            var current: Throwable? = throwable
+            while (current != null) {
+                if (current.message?.contains("file descriptors", ignoreCase = true) == true) {
+                    return true
+                }
+                current = current.cause
+            }
+            return false
+        }
+
+        internal fun stripForeignExtras(source: Intent): Intent {
+            val clean = Intent(source.action, source.data).apply {
+                if (source.type != null) {
+                    setDataAndType(source.data, source.type)
+                }
+                component = source.component
+                flags = source.flags
+                clipData = source.clipData
+            }
+            for (key in PRESERVED_EXTRA_KEYS) {
+                when (key) {
+                    EXTRA_UNSHORT, ResolverActivity.EXTRA_ADD_TO_HOME_SCREEN -> {
+                        if (source.hasExtra(key)) {
+                            clean.putExtra(key, source.getBooleanExtra(key, false))
+                        }
+                    }
+                    else -> {
+                        val value = source.getStringExtra(key)
+                        if (value != null) {
+                            clean.putExtra(key, value)
+                        }
+                    }
+                }
+            }
+            return clean
+        }
+
+        private val PRESERVED_EXTRA_KEYS = arrayOf(
+            "com.tasomaniac.openwith.resolver.UNSHORT",
+            ResolverActivity.EXTRA_ADD_TO_HOME_SCREEN,
+            ShareCompat.EXTRA_CALLING_PACKAGE,
+            "android.support.v4.app.EXTRA_CALLING_PACKAGE"
+        )
 
         @JvmField
         val EXTRA_UNSHORT = "com.tasomaniac.openwith.resolver.UNSHORT"

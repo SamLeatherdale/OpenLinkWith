@@ -72,4 +72,27 @@ class UrlsTest {
         assertThat(hasUriScheme("localhost:8080/path")).isFalse()
         assertThat(hasUriScheme("www.example.com")).isFalse()
     }
+
+    @Test
+    fun urlScheme_returnsLowercaseSchemeOrUnknown() {
+        assertThat("HTTPS://example.com/secret?token=123".urlScheme()).isEqualTo("https")
+        assertThat("sftp://nas.local/movie.mkv".urlScheme()).isEqualTo("sftp")
+        assertThat("mailto:user@example.com".urlScheme()).isEqualTo("mailto")
+        assertThat("not a url".urlScheme()).isEqualTo("unknown")
+        assertThat(null.urlScheme()).isEqualTo("unknown")
+    }
+
+    @Test
+    fun redactUrls_stripsAuthorityPathAndQueryFromAuthorityAndNonAuthorityUrls() {
+        val httpMsg = "Response{code=400, url=https://sparkdriver.page.link/?emailId=a@b.com&token=secret}"
+        assertThat(redactUrls(httpMsg))
+            .isEqualTo("Response{code=400, url=https://[redacted]}")
+
+        val mixedMsg = "Failed mailto:user@example.com and tel:+15551234 and sftp://user:pass@nas.local/file"
+        assertThat(redactUrls(mixedMsg))
+            .isEqualTo("Failed mailto:[redacted] and tel:[redacted] and sftp://[redacted]")
+
+        assertThat(redactUrls("Plain error without URLs"))
+            .isEqualTo("Plain error without URLs")
+    }
 }

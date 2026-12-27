@@ -83,11 +83,21 @@ class ClipboardSettings @Inject constructor(
         }
     }
 
-    private fun clipUrl(): String? {
+    internal fun clipUrl(): String? {
         return try {
-            clipboardManager.primaryClip?.getItemAt(0)?.coerceToText(context)?.toString()?.findFirstUrl()
+            val item = clipboardManager.primaryClip?.takeIf { it.itemCount > 0 }?.getItemAt(0) ?: return null
+            // Avoid ClipData.Item.coerceToText(context), which streams arbitrary content:// URIs into memory and can OOM.
+            val text = item.text
+                ?: item.htmlText
+                ?: item.uri?.takeIf {
+                    it.scheme.equals("http", ignoreCase = true) || it.scheme.equals("https", ignoreCase = true)
+                }?.toString()
+                ?: return null
+            text.findFirstUrl()
         } catch (ignored: Exception) {
-            return null
+            null
+        } catch (ignored: OutOfMemoryError) {
+            null
         }
     }
 

@@ -5,6 +5,7 @@ import android.content.ComponentName;
 import android.content.Intent;
 import android.widget.Toast;
 
+import com.tasomaniac.openwith.extensions.ContextKt;
 import com.tasomaniac.openwith.translations.R;
 import com.tasomaniac.openwith.util.Intents;
 
@@ -30,7 +31,7 @@ class ResolverNavigation implements ResolverView.Navigation {
             dismiss();
         } catch (Exception e) {
             Timber.e(e);
-            Toast.makeText(activity, R.string.error_cannot_start_activity, Toast.LENGTH_SHORT).show();
+            ContextKt.showSafeToast(activity, R.string.error_cannot_start_activity, Toast.LENGTH_SHORT);
         }
     }
 
@@ -68,7 +69,7 @@ class ResolverNavigation implements ResolverView.Navigation {
             message += "\nURL: " + intent.getDataString();
         }
         int length = BuildConfig.DEBUG ? Toast.LENGTH_LONG : Toast.LENGTH_SHORT;
-        Toast.makeText(activity, message, length).show();
+        ContextKt.showSafeToast(activity, message, length);
     }
 
     @Override
