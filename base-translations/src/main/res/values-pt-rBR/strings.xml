@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">Se você gosta de Abrir Link Com, se importaria em levar um minuto para avaliá-lo? Obrigado pelo suporte!</string>
   <string name="ask_for_rating_feedback">Feedback?</string>
   <string name="ask_for_rating_feedback_message">Gostaria de me dar mais detalhes?</string>
-  <string name="ask_for_rating_feedback_email_subject">Feedback para Abrir Link Com</string>
   <string name="ask_for_rating_rating_positive_button">Avaliar</string>
   <string name="ask_for_rating_rating_message">Por favor, encontre a seção \"Avaliar este app\" na Play Store para fazer uma avaliação.\n\nObrigado pelo apoio!  🎉</string>
   <string name="pref_title_category_advanced">Avançado</string>
@@ -105,4 +104,10 @@
   <string name="cancel">Cancelar</string>
   <string name="add_to_home_screen_dialog_hint">Nome do atalho</string>
   <string name="add_to_home_screen_error">O dispositivo não suporta atalhos!</string>
+  <string name="pref_title_maintenance">Modo de manutenção mínima 🛟</string>
+  <string name="maintenance_mode_banner">Este aplicativo está em modo de manutenção mínima. Toque para detalhes e alternativas.</string>
+  <string name="maintenance_mode_message">Este aplicativo está em modo de manutenção mínima. Ele continuará sendo atualizado para novas versões do Android, mas correções de bugs ou novos recursos não serão adicionados.\n\nRecomendo mudar para um dos excelentes aplicativos de código aberto mantidos abaixo:</string>
+  <string name="maintenance_app_urlcheck_summary">Verifique e abra links com segurança</string>
+  <string name="maintenance_app_linksheet_summary">Manipulador de links moderno e de código aberto</string>
+  <string name="maintenance_app_sidestep_summary">Redirecione links sociais para interfaces alternativas</string>
 </resources>

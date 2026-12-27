@@ -38,6 +38,7 @@ android {
     lint {
         lintConfig = rootProject.file('gradle/lint.xml')
         checkReleaseBuilds = false
+        checkDependencies = true
     }
 
     sourceSets {

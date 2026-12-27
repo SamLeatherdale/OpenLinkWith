@@ -39,7 +39,6 @@
   <string name="pref_title_ask_for_rating">Wenn dir Open Link With gefällt, würdest du dir eine Minute Zeit nehmen, um es zu bewerten? Vielen Dank für die Unterstützung!</string>
   <string name="ask_for_rating_feedback">Feedback?</string>
   <string name="ask_for_rating_feedback_message">Kannst du das genauer erklären?</string>
-  <string name="ask_for_rating_feedback_email_subject">Feedback for Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Bewerten</string>
   <string name="ask_for_rating_rating_message">Bitte finden Sie den Abschnitt „Bewerte diese App“ im Play Store um eine Bewertung abzugeben.\n\nVielen Dank für die Unterstützung! 🎉</string>
   <string name="pref_title_category_advanced">Erweitert</string>
@@ -107,4 +106,10 @@
   <string name="cancel">Abbrechen</string>
   <string name="add_to_home_screen_dialog_hint">Verknüpfungsname</string>
   <string name="add_to_home_screen_error">Gerät unterstützt keine Shortcuts!</string>
+  <string name="pref_title_maintenance">Lebenserhaltungsmodus 🛟</string>
+  <string name="maintenance_mode_banner">Diese App befindet sich im Lebenserhaltungsmodus. Tippe für Details und Alternativen.</string>
+  <string name="maintenance_mode_message">Diese App befindet sich im Lebenserhaltungsmodus. Sie wird weiterhin für neue Android-Versionen aktualisiert, aber Fehlerbehebungen oder neue Funktionen werden nicht hinzugefügt.\n\nIch empfehle den Wechsel zu einer der hervorragenden, aktiv gepflegten Open-Source-Apps unten:</string>
+  <string name="maintenance_app_urlcheck_summary">Links sicher prüfen und öffnen</string>
+  <string name="maintenance_app_linksheet_summary">Moderner Open-Source-Link-Handler</string>
+  <string name="maintenance_app_sidestep_summary">Social-Media-Links zu alternativen Frontends weiterleiten</string>
 </resources>

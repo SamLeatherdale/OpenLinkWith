@@ -39,7 +39,6 @@
   <string name="pref_title_ask_for_rating">अगर आप Open Link With को पसंद कर रहे हैं, तोह क्या आप अपना कुछ समय दे कर इसे रेट करना चाहेंगे? आपके सहयोग के लिए शुक्रिया!</string>
   <string name="ask_for_rating_feedback">सुझाव?</string>
   <string name="ask_for_rating_feedback_message">क्या आप मुझे और जानकारी देना चाहते हैं?</string>
-  <string name="ask_for_rating_feedback_email_subject">Open Link With के लिए सुझाव </string>
   <string name="ask_for_rating_rating_positive_button">मूल्यांकन करें</string>
   <string name="ask_for_rating_rating_message">कृपया ढूंढें “इस ऐप्लिकेशन को रेटिंग दें” अनुभाग Play Store में रेटिंग देने के लिए|\n\nआपके सहयोगके लिए शुक्रिया! 🎉</string>
   <string name="pref_title_category_advanced">उन्नत </string>
@@ -78,4 +77,10 @@
   <string name="cancel">रद्द करें</string>
   <string name="add_to_home_screen_dialog_hint">टाइटल शौर्टकट रखें </string>
   <string name="add_to_home_screen_error">डिवाइस शौर्टकटों को सपोर्ट नहीं करता!</string>
+  <string name="pref_title_maintenance">लाइफ-सपोर्ट मोड 🛟</string>
+  <string name="maintenance_mode_banner">यह ऐप लाइफ-सपोर्ट मोड में है। विवरण और विकल्पों के लिए टैप करें।</string>
+  <string name="maintenance_mode_message">यह ऐप लाइफ-सपोर्ट मोड में है। इसे नए Android संस्करणों के लिए अपडेट किया जाता रहेगा, लेकिन बग फ़िक्स या नई सुविधाएँ नहीं जोड़ी जाएँगी।\n\nमैं नीचे दिए गए उत्कृष्ट और सक्रिय ओपन-सोर्स ऐप्स में से किसी एक पर स्विच करने की सलाह देता हूँ:</string>
+  <string name="maintenance_app_urlcheck_summary">लिंक सुरक्षित रूप से जाँचें और खोलें</string>
+  <string name="maintenance_app_linksheet_summary">आधुनिक ओपन-सोर्स लिंक हैंडलर</string>
+  <string name="maintenance_app_sidestep_summary">सोशल लिंक को वैकल्पिक फ़्रंटएंड पर रीडायरेक्ट करें</string>
 </resources>

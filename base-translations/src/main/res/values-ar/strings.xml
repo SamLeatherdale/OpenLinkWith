@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">إذا أعجبك التطبيق، هل تمانع في أخذ دقيقة لتقييمه؟ شكرا على الدعم!</string>
   <string name="ask_for_rating_feedback">هل لديك ملاحظات؟</string>
   <string name="ask_for_rating_feedback_message">هل ترغب في إعطائنا المزيد من التفاصيل؟</string>
-  <string name="ask_for_rating_feedback_email_subject">ملاحظات على التطبيق</string>
   <string name="ask_for_rating_rating_positive_button">قيّم التطبيق</string>
   <string name="ask_for_rating_rating_message">الرجاء اختيار \"تقييم هذا التطبيق\" في متجر Play  للتقييم.\n\nشكراً على الدعم! 🎉</string>
   <string name="pref_title_category_advanced">مُتقدم</string>
@@ -106,4 +105,10 @@
   <string name="cancel">إلغاء</string>
   <string name="add_to_home_screen_dialog_hint">عنوان الإختصار</string>
   <string name="add_to_home_screen_error">الجهاز لا يدعم الاختصارات!</string>
+  <string name="pref_title_maintenance">وضع إبقاء الحياة 🛟</string>
+  <string name="maintenance_mode_banner">هذا التطبيق في وضع إبقاء الحياة. اضغط للتفاصيل والبدائل.</string>
+  <string name="maintenance_mode_message">هذا التطبيق في وضع إبقاء الحياة. سيستمر تحديثه لإصدارات Android الجديدة، ولكن لن تتم إضافة إصلاحات للأخطاء أو ميزات جديدة.\n\nأوصي بالانتقال إلى أحد تطبيقات المصدر المفتوح الممتازة والمدعومة أدناه:</string>
+  <string name="maintenance_app_urlcheck_summary">تحقق من الروابط وافتحها بأمان</string>
+  <string name="maintenance_app_linksheet_summary">معالج روابط حديث مفتوح المصدر</string>
+  <string name="maintenance_app_sidestep_summary">إعادة توجيه روابط الشبكات الاجتماعية إلى واجهات بديلة</string>
 </resources>

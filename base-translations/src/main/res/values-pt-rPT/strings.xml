@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">If you enjoy Open Link With, would you mind taking a minute to rate it? Thanks for the support!</string>
   <string name="ask_for_rating_feedback">Feedback?</string>
   <string name="ask_for_rating_feedback_message">Would you like to give me more details?</string>
-  <string name="ask_for_rating_feedback_email_subject">Feedback for Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Rate</string>
   <string name="ask_for_rating_rating_message">Please find “Rate this app” section in Play Store to give a rating.\n\nThanks for the support! 🎉</string>
   <string name="pref_title_category_advanced">Avançadas</string>
@@ -107,4 +106,10 @@
   <string name="cancel">Cancelar</string>
   <string name="add_to_home_screen_dialog_hint">Título do atalho</string>
   <string name="add_to_home_screen_error">Device does not support shortcuts!</string>
+  <string name="pref_title_maintenance">Modo de manutenção mínima 🛟</string>
+  <string name="maintenance_mode_banner">Esta aplicação está em modo de manutenção mínima. Toque para detalhes e alternativas.</string>
+  <string name="maintenance_mode_message">Esta aplicação está em modo de manutenção mínima. Continuará a ser atualizada para novas versões do Android, mas não serão adicionadas correções de erros nem novas funcionalidades.\n\nRecomendo mudar para uma das excelentes aplicações de código aberto mantidas abaixo:</string>
+  <string name="maintenance_app_urlcheck_summary">Verifique e abra ligações em segurança</string>
+  <string name="maintenance_app_linksheet_summary">Gestor de ligações moderno e de código aberto</string>
+  <string name="maintenance_app_sidestep_summary">Redirecione ligações sociais para interfaces alternativas</string>
 </resources>

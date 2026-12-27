@@ -39,7 +39,6 @@
   <string name="pref_title_ask_for_rating">如果您觉得Open Link With好用，您能花费一些时间给我们评分吗？谢谢您的支持！</string>
   <string name="ask_for_rating_feedback">反馈？</string>
   <string name="ask_for_rating_feedback_message">想让我知道更多细节吗？</string>
-  <string name="ask_for_rating_feedback_email_subject">反馈Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">评分</string>
   <string name="ask_for_rating_rating_message">请在Google Play Store中找到“为此应用评分”，给我们评分。\n\n谢谢您的支持！🎉</string>
   <string name="pref_title_category_advanced">高级选项</string>
@@ -106,4 +105,10 @@
   <string name="cancel">取消</string>
   <string name="add_to_home_screen_dialog_hint">快捷方式标题</string>
   <string name="add_to_home_screen_error">该设备不支持快捷方式！</string>
+  <string name="pref_title_maintenance">维护保底模式 🛟</string>
+  <string name="maintenance_mode_banner">此应用处于维护保底模式。点击查看详情和替代方案。</string>
+  <string name="maintenance_mode_message">此应用处于维护保底模式。它会继续适配新的 Android 版本，但不会再修复错误或添加新功能。\n\n建议改用以下维护良好的优秀开源应用：</string>
+  <string name="maintenance_app_urlcheck_summary">安全检查并打开链接</string>
+  <string name="maintenance_app_linksheet_summary">现代化的开源链接处理工具</string>
+  <string name="maintenance_app_sidestep_summary">将社交链接重定向到替代前端</string>
 </resources>

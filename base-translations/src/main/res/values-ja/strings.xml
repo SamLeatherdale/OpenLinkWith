@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">Open Link を気に入っていただけたら、評価していただけませんか? サポートをありがとうございます!</string>
   <string name="ask_for_rating_feedback">フィードバックしますか?</string>
   <string name="ask_for_rating_feedback_message">詳しく教えていただけますか?</string>
-  <string name="ask_for_rating_feedback_email_subject">Open Link With のフィードバック</string>
   <string name="ask_for_rating_rating_positive_button">評価</string>
   <string name="ask_for_rating_rating_message">Play ストアで “このアプリを評価” の項目を探して評価してください。\n\nサポートいただきありがとうございます! 🎉</string>
   <string name="pref_title_category_advanced">詳細</string>
@@ -107,4 +106,10 @@
   <string name="cancel">キヤンセル</string>
   <string name="add_to_home_screen_dialog_hint">ショートカットのタイトル</string>
   <string name="add_to_home_screen_error">デバイスがショートカットをサポートしていません!</string>
+  <string name="pref_title_maintenance">延命モード 🛟</string>
+  <string name="maintenance_mode_banner">このアプリは延命モードです。詳細と代替アプリを確認するにはタップしてください。</string>
+  <string name="maintenance_mode_message">このアプリは延命モードです。新しいAndroidバージョンへの対応は継続されますが、バグ修正や新機能の追加は行われません。\n\n以下の活発にメンテナンスされている優れたオープンソースアプリへの移行をおすすめします：</string>
+  <string name="maintenance_app_urlcheck_summary">リンクを安全に確認して開く</string>
+  <string name="maintenance_app_linksheet_summary">モダンなオープンソースのリンクハンドラー</string>
+  <string name="maintenance_app_sidestep_summary">SNSのリンクを代替フロントエンドにリダイレクト</string>
 </resources>

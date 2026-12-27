@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="id">
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="in">
   <string name="open_with">Buka Dengan&#8230;</string>
   <string name="add_to_homescreen">Tambah ke Beranda</string>
   <string name="use_a_different_app">Gunakan aplikasi lain</string>
@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">Jika Anda suka Open Link With, Apakah Anda mau meluangkan satu menit untuk memberi rating? Terima kasih atas dukungannya!</string>
   <string name="ask_for_rating_feedback">Kritik dan Saran?</string>
   <string name="ask_for_rating_feedback_message">Apakah Anda ingin memberi tau saya lebih detail?</string>
-  <string name="ask_for_rating_feedback_email_subject">Saran untuk Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Nilai</string>
   <string name="ask_for_rating_rating_message">Silahkan Temukan \"Nilai aplikasi ini\" di Play Store untuk memberikan rating.\n\nTerima kasih untuk dukungannya! 🎉</string>
   <string name="pref_title_category_advanced">Pengaturan Lanjutan</string>
@@ -104,4 +103,10 @@
   <string name="cancel">Batal</string>
   <string name="add_to_home_screen_dialog_hint">Judul pintasan</string>
   <string name="add_to_home_screen_error">Perangkat tidak mendukung pintasan!</string>
+  <string name="pref_title_maintenance">Mode penopang hidup 🛟</string>
+  <string name="maintenance_mode_banner">Aplikasi ini dalam mode penopang hidup. Ketuk untuk detail dan alternatif.</string>
+  <string name="maintenance_mode_message">Aplikasi ini dalam mode penopang hidup. Aplikasi akan terus diperbarui untuk versi Android baru, tetapi perbaikan bug atau fitur baru tidak akan ditambahkan.\n\nSaya sarankan beralih ke salah satu aplikasi sumber terbuka unggulan yang masih aktif dikelola di bawah ini:</string>
+  <string name="maintenance_app_urlcheck_summary">Periksa dan buka tautan dengan aman</string>
+  <string name="maintenance_app_linksheet_summary">Penangan tautan sumber terbuka modern</string>
+  <string name="maintenance_app_sidestep_summary">Alihkan tautan media sosial ke frontend alternatif</string>
 </resources>

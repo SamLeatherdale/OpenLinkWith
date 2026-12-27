@@ -43,7 +43,6 @@
   <string name="pref_title_ask_for_rating">Если вам нравится Open Link With, не могли бы вы потратить минуту, чтобы оценить его? Спасибо за поддержку!</string>
   <string name="ask_for_rating_feedback">Отзыв?</string>
   <string name="ask_for_rating_feedback_message">Не хотите добавить немного деталей?</string>
-  <string name="ask_for_rating_feedback_email_subject">Отзыв об \"Open link with\"</string>
   <string name="ask_for_rating_rating_positive_button">Оценить</string>
   <string name="ask_for_rating_rating_message">Пожалуйста, найдите раздел «Оцените это приложение» в Play Маркете, чтобы поставить рейтинг.\n\nСпасибо за поддержку! 🎉</string>
   <string name="pref_title_category_advanced">Расширенные</string>
@@ -110,4 +109,10 @@
   <string name="cancel">Отмена</string>
   <string name="add_to_home_screen_dialog_hint">Имя ярлыка</string>
   <string name="add_to_home_screen_error">Устройство не поддерживает ярлыки!</string>
+  <string name="pref_title_maintenance">Режим поддержки жизни 🛟</string>
+  <string name="maintenance_mode_banner">Это приложение находится в режиме поддержки жизни. Нажмите, чтобы узнать подробности и альтернативы.</string>
+  <string name="maintenance_mode_message">Это приложение находится в режиме поддержки жизни. Оно продолжит обновляться для новых версий Android, но исправления ошибок и новые функции добавляться не будут.\n\nРекомендую перейти на одно из отличных поддерживаемых приложений с открытым исходным кодом ниже:</string>
+  <string name="maintenance_app_urlcheck_summary">Безопасная проверка и открытие ссылок</string>
+  <string name="maintenance_app_linksheet_summary">Современный обработчик ссылок с открытым исходным кодом</string>
+  <string name="maintenance_app_sidestep_summary">Перенаправление ссылок соцсетей на альтернативные интерфейсы</string>
 </resources>

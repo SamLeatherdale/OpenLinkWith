@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">If you enjoy Open Link With, would you mind taking a minute to rate it? Thanks for the support!</string>
   <string name="ask_for_rating_feedback">Feedback?</string>
   <string name="ask_for_rating_feedback_message">Would you like to give me more details?</string>
-  <string name="ask_for_rating_feedback_email_subject">Feedback for Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Rate</string>
   <string name="ask_for_rating_rating_message">Please find “Rate this app” section in Play Store to give a rating.\n\nThanks for the support! 🎉</string>
   <string name="pref_title_category_advanced">Advanced</string>
@@ -107,4 +106,10 @@
   <string name="cancel">Avbryt</string>
   <string name="add_to_home_screen_dialog_hint">Genvägstitel</string>
   <string name="add_to_home_screen_error">Enheten har inte stöd för genvägar!</string>
+  <string name="pref_title_maintenance">Livsuppehållande läge 🛟</string>
+  <string name="maintenance_mode_banner">Den här appen är i livsuppehållande läge. Tryck för detaljer och alternativ.</string>
+  <string name="maintenance_mode_message">Den här appen är i livsuppehållande läge. Den kommer att fortsätta uppdateras för nya Android-versioner, men buggfixar och nya funktioner läggs inte till.\n\nJag rekommenderar att du byter till någon av de utmärkta underhållna apparna med öppen källkod nedan:</string>
+  <string name="maintenance_app_urlcheck_summary">Kontrollera och öppna länkar säkert</string>
+  <string name="maintenance_app_linksheet_summary">Modern länkhanterare med öppen källkod</string>
+  <string name="maintenance_app_sidestep_summary">Omdirigera sociala länkar till alternativa gränssnitt</string>
 </resources>
