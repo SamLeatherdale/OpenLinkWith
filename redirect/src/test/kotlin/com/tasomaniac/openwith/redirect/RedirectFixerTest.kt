@@ -84,7 +84,7 @@ class RedirectFixerTest {
             assertNoErrors()
             val result = values().single()
             assertEquals(server.url("original"), result.url)
-            assertTrue(result.completed)
+            assertFalse(result.completed)
             assertEquals(2, server.requestCount)
         }
     }
@@ -100,7 +100,7 @@ class RedirectFixerTest {
         observer.assertNoErrors()
         val result = observer.values().single()
         assertEquals(server.url("step/2"), result.url)
-        assertTrue(result.completed)
+        assertFalse(result.completed)
         assertEquals(2, server.requestCount)
     }
 
@@ -189,6 +189,56 @@ class RedirectFixerTest {
             enqueue(noRedirect())
         }.then {
             assertUrlWithPath("noscript")
+        }
+    }
+
+    @Test
+    fun givenMetaRefreshWithNumericAndQuotEntitiesShouldDecodeOnce() {
+        given {
+            enqueue(
+                MockResponse()
+                    .setResponseCode(200)
+                    .addHeader("Content-Type", "text/html")
+                    .setBody(
+                        "<html><head>" +
+                            "<meta http-equiv=\"refresh\" content=\"0;url=&quot;/target?a=1&#38;b=2&#x26;c=3&quot;\">" +
+                            "</head></html>"
+                    )
+            )
+            enqueue(noRedirect())
+        }.then {
+            assertValue(server.url("target?a=1&b=2&c=3"))
+        }
+    }
+
+    @Test
+    fun givenDoubleEncodedHtmlEntityShouldDecodeOnlyOnce() {
+        assertEquals(
+            "0;url=/target?a=1&#38;b=2",
+            redirectFixer.decodeHtmlEntities("0;url=/target?a=1&amp;#38;b=2")
+        )
+    }
+
+    @Test
+    fun givenPrefixedOrQuotedMetaAttributesShouldNotFollow() {
+        given {
+            enqueue(
+                MockResponse()
+                    .setResponseCode(200)
+                    .addHeader("Content-Type", "text/html")
+                    .setBody(
+                        "<html><head>" +
+                            "<meta data-http-equiv=\"refresh\" content=\"0;url=/wrong1\">" +
+                            "<meta http-equiv=\"refresh\" data-content=\"0;url=/wrong2\">" +
+                            "<meta title='http-equiv=\"refresh\" content=\"0;url=/wrong3\"'>" +
+                            "</head></html>"
+                    )
+            )
+        }.thenResolve {
+            assertNoErrors()
+            val result = values().single()
+            assertEquals(server.url("original"), result.url)
+            assertTrue(result.completed)
         }
     }
 

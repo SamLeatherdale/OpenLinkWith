@@ -82,7 +82,7 @@ class RedirectFixer(
             }
         }
 
-        return RedirectResult(currentUrl, completed = true)
+        return RedirectResult(currentUrl, completed = false)
     }
 
     internal fun unwrapKnownRedirect(url: HttpUrl): HttpUrl? {
@@ -126,18 +126,75 @@ class RedirectFixer(
         val bodyPrefix = response.peekBody(MAX_META_REFRESH_BYTES).string()
         val activeHtml = INACTIVE_HTML_REGEX.replace(bodyPrefix, "")
         for (metaMatch in META_TAG_REGEX.findAll(activeHtml)) {
-            val tag = metaMatch.value
-            val httpEquiv = HTTP_EQUIV_REGEX.firstNonEmptyGroup(tag)
-            if (!"refresh".equals(httpEquiv, ignoreCase = true)) continue
-            val content = CONTENT_ATTR_REGEX.firstNonEmptyGroup(tag) ?: continue
-            val target = META_REFRESH_URL_REGEX.firstNonEmptyGroup(content)
-                ?.trim()
-                ?.replace("&amp;", "&")
-                ?: continue
+            val attrs = parseHtmlAttributes(metaMatch.value)
+            if (!"refresh".equals(attrs["http-equiv"], ignoreCase = true)) continue
+            val rawContent = attrs["content"] ?: continue
+            val decodedContent = decodeHtmlEntities(rawContent)
+            val target = META_REFRESH_URL_REGEX.firstNonEmptyGroup(decodedContent)?.trim() ?: continue
             return baseUrl.resolve(target)
         }
         return null
     }
+
+    private fun parseHtmlAttributes(tag: String): Map<String, String> {
+        val attrs = mutableMapOf<String, String>()
+        var i = 0
+        // Skip opening "<meta" tag name
+        while (i < tag.length && !tag[i].isWhitespace() && tag[i] != '>' && tag[i] != '/') {
+            i++
+        }
+        while (i < tag.length) {
+            while (i < tag.length && (tag[i].isWhitespace() || tag[i] == '/')) i++
+            if (i >= tag.length || tag[i] == '>') break
+
+            val nameStart = i
+            while (i < tag.length && !tag[i].isWhitespace() && tag[i] != '=' && tag[i] != '>' && tag[i] != '/') {
+                i++
+            }
+            if (i == nameStart) {
+                i++
+                continue
+            }
+            val name = tag.substring(nameStart, i).lowercase()
+            while (i < tag.length && tag[i].isWhitespace()) i++
+
+            val value = if (i < tag.length && tag[i] == '=') {
+                i++
+                while (i < tag.length && tag[i].isWhitespace()) i++
+                if (i < tag.length && (tag[i] == '"' || tag[i] == '\'')) {
+                    val quote = tag[i++]
+                    val valStart = i
+                    while (i < tag.length && tag[i] != quote) i++
+                    val quoted = tag.substring(valStart, i)
+                    if (i < tag.length) i++
+                    quoted
+                } else {
+                    val valStart = i
+                    while (i < tag.length && !tag[i].isWhitespace() && tag[i] != '>') i++
+                    tag.substring(valStart, i)
+                }
+            } else {
+                ""
+            }
+            attrs.putIfAbsent(name, value)
+        }
+        return attrs
+    }
+
+    internal fun decodeHtmlEntities(input: String): String =
+        HTML_ENTITY_REGEX.replace(input) { match ->
+            val entity = match.groupValues[1]
+            when {
+                entity.startsWith("#x", ignoreCase = true) ->
+                    entity.substring(2).toIntOrNull(16)?.let(::codePointToString)
+                entity.startsWith("#") ->
+                    entity.substring(1).toIntOrNull(10)?.let(::codePointToString)
+                else -> NAMED_HTML_ENTITIES[entity.lowercase()]
+            } ?: match.value
+        }
+
+    private fun codePointToString(codePoint: Int): String? =
+        if (Character.isValidCodePoint(codePoint)) String(Character.toChars(codePoint)) else null
 
     private fun Regex.firstNonEmptyGroup(input: CharSequence): String? =
         find(input)?.groupValues?.drop(1)?.firstOrNull { it.isNotEmpty() }
@@ -159,18 +216,28 @@ class RedirectFixer(
             "<!--.*?(?:-->|$)|<(script|style)\\b[^>]*>.*?(?:</\\1\\s*>|$)",
             setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
         )
-        private val META_TAG_REGEX = Regex("<meta\\b[^>]*>", RegexOption.IGNORE_CASE)
-        private val HTTP_EQUIV_REGEX = Regex(
-            "http-equiv\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
-            RegexOption.IGNORE_CASE
-        )
-        private val CONTENT_ATTR_REGEX = Regex(
-            "content\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
+        private val META_TAG_REGEX = Regex(
+            "<meta\\b(?:[^\"'>]|\"[^\"]*\"|'[^']*')*>",
             RegexOption.IGNORE_CASE
         )
         private val META_REFRESH_URL_REGEX = Regex(
             "url\\s*=\\s*(?:\"([^\"]+)\"|'([^']+)'|(.+))",
             RegexOption.IGNORE_CASE
+        )
+        private val HTML_ENTITY_REGEX = Regex("&(#x[0-9a-fA-F]+|#[0-9]+|[a-zA-Z]+);")
+        private val NAMED_HTML_ENTITIES = mapOf(
+            "amp" to "&",
+            "lt" to "<",
+            "gt" to ">",
+            "quot" to "\"",
+            "apos" to "'",
+            "equals" to "=",
+            "sol" to "/",
+            "colon" to ":",
+            "semi" to ";",
+            "num" to "#",
+            "quest" to "?",
+            "percnt" to "%"
         )
     }
 }
