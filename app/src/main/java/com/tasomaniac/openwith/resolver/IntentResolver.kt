@@ -42,6 +42,7 @@ internal class IntentResolver @Inject constructor(
     }
 
     fun resolve() {
+        disposable.dispose()
         disposable = Observable
             .fromCallable { doResolve() }
             .compose(schedulingStrategy.forObservable())
@@ -61,11 +62,11 @@ internal class IntentResolver @Inject constructor(
     private fun doResolve(): IntentResolverResult {
         val flag = PackageManager.MATCH_ALL
         val currentResolveList = ArrayList(packageManager.queryIntentActivities(sourceIntent, flag))
-        currentResolveList.removeAll {
-            it.activityInfo.packageName == BuildConfig.APPLICATION_ID || !it.activityInfo.exported
-        }
         if (sourceIntent.isHttp()) {
             browserHandlerFactory.create(currentResolveList).handleBrowsers()
+        }
+        currentResolveList.removeAll {
+            it.activityInfo.packageName == BuildConfig.APPLICATION_ID || !it.activityInfo.exported
         }
 
         callerPackage.removeFrom(currentResolveList)

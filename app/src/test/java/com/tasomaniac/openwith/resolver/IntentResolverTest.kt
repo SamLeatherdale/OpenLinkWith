@@ -109,6 +109,42 @@ class IntentResolverTest {
         assertThat(captor.firstValue.showExtended).isFalse()
     }
 
+    @Test
+    fun resolve_filtersOutUnexportedAndSelfBrowsersAddedByBrowserHandler() {
+        val exportedBrowser = resolveInfo("com.example.browser", "ExportedBrowser", exported = true)
+        val unexportedBrowser = resolveInfo("com.example.hidden", "HiddenBrowser", exported = false)
+        val selfBrowser = resolveInfo(BuildConfig.APPLICATION_ID, "BrowserActivity", exported = true)
+
+        val pm = mock<PackageManager> {
+            on { queryIntentActivities(any<Intent>(), any<Int>()) } doReturn emptyList()
+        }
+        val browserHandlerFactory = mock<BrowserHandler.Factory>()
+        org.mockito.Mockito.`when`(browserHandlerFactory.create(any())).thenAnswer { invocation ->
+            @Suppress("UNCHECKED_CAST")
+            val list = invocation.arguments[0] as MutableList<ResolveInfo>
+            mock<BrowserHandler>().also { handler ->
+                org.mockito.Mockito.doAnswer {
+                    list.addAll(listOf(exportedBrowser, unexportedBrowser, selfBrowser))
+                    null
+                }.`when`(handler).handleBrowsers()
+            }
+        }
+        val resolveListGrouper = mock<ResolveListGrouper>()
+        val resolver = IntentResolver(
+            packageManager = pm,
+            schedulingStrategy = testScheduling(),
+            callerPackage = CallerPackage.from(mock()),
+            resolveListGrouper = resolveListGrouper,
+            browserHandlerFactory = browserHandlerFactory,
+            sourceIntent = Intent(Intent.ACTION_VIEW, "https://example.com".toUri())
+        )
+        resolver.bind(IntentResolver.Listener.NO_OP)
+
+        val captor = argumentCaptor<List<ResolveInfo>>()
+        verify(resolveListGrouper).groupResolveList(captor.capture(), isNull())
+        assertThat(captor.firstValue).containsExactly(exportedBrowser)
+    }
+
     private fun resolveInfo(packageName: String, name: String, exported: Boolean): ResolveInfo =
         ResolveInfo().apply {
             activityInfo = ActivityInfo().apply {
