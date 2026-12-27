@@ -9,6 +9,7 @@ import okhttp3.mockwebserver.Dispatcher
 import okhttp3.mockwebserver.MockResponse
 import okhttp3.mockwebserver.MockWebServer
 import okhttp3.mockwebserver.RecordedRequest
+import okhttp3.mockwebserver.SocketPolicy
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -17,6 +18,7 @@ import org.junit.Rule
 import org.junit.Test
 import org.mockito.junit.MockitoJUnit
 import org.mockito.junit.MockitoRule
+import java.util.concurrent.TimeUnit
 
 class RedirectFixerTest {
 
@@ -263,6 +265,7 @@ class RedirectFixerTest {
                     .addHeader("Content-Type", "text/html")
                     .setBody("<html><head>")
                     .setHeader("Content-Length", "1024")
+                    .setSocketPolicy(SocketPolicy.DISCONNECT_AT_END)
             )
         }.thenResolve {
             assertNoErrors()
@@ -387,6 +390,7 @@ class RedirectFixerTest {
             redirectFixer
                 .resolveRedirects(server.url("original"))
                 .test()
+                .also { it.await(5, TimeUnit.SECONDS) }
                 .assert()
         }
 
@@ -394,6 +398,7 @@ class RedirectFixerTest {
             return redirectFixer
                 .followRedirects(server.url("original"))
                 .test()
+                .also { it.await(5, TimeUnit.SECONDS) }
         }
     }
 }

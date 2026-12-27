@@ -51,7 +51,7 @@ internal class DefaultResolverPresenter @Inject constructor(
                 navigation.startPreferred(preferredIntent, displayActivityInfo.displayLabel)
                 view.dismiss()
             } catch (e: Exception) {
-                Timber.e(e, "Security Exception for the url: %s", uri)
+                Timber.e(e, "Security Exception for scheme: %s", uri.scheme ?: "unknown")
                 useCase.deleteFailedHost(uri)
             }
         }
@@ -72,7 +72,7 @@ internal class DefaultResolverPresenter @Inject constructor(
         @Suppress("TooGenericExceptionCaught")
         private fun handleQuick(result: IntentResolverResult) = when {
             result.isEmpty -> {
-                Timber.e("No app is found to handle url: %s", sourceIntent.dataString)
+                Timber.e("No app is found to handle scheme: %s", sourceIntent.scheme ?: "unknown")
                 val url = sourceIntent.dataString
                 if (!url.isNullOrEmpty()) {
                     view.toast(R.string.empty_resolver_activity_share_fallback)

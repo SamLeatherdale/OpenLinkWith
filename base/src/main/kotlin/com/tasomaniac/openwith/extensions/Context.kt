@@ -41,10 +41,10 @@ fun Context.openUrlSafely(url: String) {
     try {
         startActivity(intent)
     } catch (e: ActivityNotFoundException) {
-        Timber.w(e, "No activity found to open url: %s", url)
+        Timber.w(e, "No activity found to open url with scheme: %s", url.urlScheme())
         toast(com.tasomaniac.openwith.translations.R.string.error_cannot_start_activity)
     } catch (e: SecurityException) {
-        Timber.w(e, "Permission denied opening url: %s", url)
+        Timber.w(e, "Permission denied opening url with scheme: %s", url.urlScheme())
         toast(com.tasomaniac.openwith.translations.R.string.error_cannot_start_activity)
     }
 }

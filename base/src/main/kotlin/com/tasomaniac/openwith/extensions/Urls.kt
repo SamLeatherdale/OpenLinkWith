@@ -13,6 +13,32 @@ private val URL_PATTERN = Pattern.compile(
 
 private val SCHEME_WITH_AUTHORITY_PATTERN = Pattern.compile("^[a-zA-Z][a-zA-Z0-9+.-]*://")
 private val NON_AUTHORITY_SCHEME_PATTERN = Pattern.compile("^(mailto|magnet|tel|sms|geo|data):", Pattern.CASE_INSENSITIVE)
+private val REDACT_URL_PATTERN = Regex(
+    "([a-zA-Z][a-zA-Z0-9+.-]*://)[^\\s,;}\\]\\)\"']+|\\b(mailto|magnet|tel|sms|geo|data):[^\\s,;}\\]\\)\"']+",
+    RegexOption.IGNORE_CASE
+)
+
+fun String?.urlScheme(): String {
+    if (this == null) return "unknown"
+    val colon = indexOf(':')
+    if (colon <= 0) return "unknown"
+    val candidate = substring(0, colon)
+    return if (candidate.matches(Regex("^[a-zA-Z][a-zA-Z0-9+.-]*$"))) {
+        candidate.lowercase()
+    } else {
+        "unknown"
+    }
+}
+
+fun redactUrls(message: String): String =
+    REDACT_URL_PATTERN.replace(message) { match ->
+        val authorityPrefix = match.groupValues[1]
+        if (authorityPrefix.isNotEmpty()) {
+            "$authorityPrefix[redacted]"
+        } else {
+            "${match.groupValues[2].lowercase()}:[redacted]"
+        }
+    }
 
 fun Intent.extractUrlFrom(reader: ShareCompat.IntentReader): String? {
     val data = dataString
