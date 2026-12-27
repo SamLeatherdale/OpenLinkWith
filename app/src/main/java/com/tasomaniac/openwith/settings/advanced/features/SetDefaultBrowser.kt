@@ -2,9 +2,6 @@ package com.tasomaniac.openwith.settings.advanced.features
 
 import android.content.Intent
 import android.content.pm.PackageManager
-import android.net.Uri
-import android.os.Build.VERSION.SDK_INT
-import android.os.Build.VERSION_CODES.N
 import android.provider.Settings
 import androidx.appcompat.app.AlertDialog
 import androidx.core.text.parseAsHtml
@@ -44,15 +41,6 @@ class SetDefaultBrowser @Inject constructor(
     }
 
     private fun intentToSetDefaultBrowser(): Intent {
-        return if (SDK_INT >= N) {
-            Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
-        } else {
-            Intent(Intent.ACTION_VIEW).apply {
-                data = Uri.parse("https://")
-                flags = Intent.FLAG_ACTIVITY_NEW_TASK or
-                    Intent.FLAG_ACTIVITY_CLEAR_TOP or
-                    Intent.FLAG_ACTIVITY_SINGLE_TOP
-            }
-        }
+        return Intent(Settings.ACTION_MANAGE_DEFAULT_APPS_SETTINGS)
     }
 }

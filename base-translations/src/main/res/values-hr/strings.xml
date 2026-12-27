@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">Ako uživate u Open Link With, biste li imali vremena da je ocijenite? Hvala na podršci!</string>
   <string name="ask_for_rating_feedback">Povratne informacije?</string>
   <string name="ask_for_rating_feedback_message">Želite li mi pružiti više detalja?</string>
-  <string name="ask_for_rating_feedback_email_subject">Povratne informacije za Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Ocijeni</string>
   <string name="ask_for_rating_rating_message">U Trgovini Play pronađite odjeljak \"Ocjenite ovu aplikaciju\" kako biste ocijenili aplikaciju.\n\nHvala Vam na podršci! 🎉</string>
   <string name="pref_title_category_advanced">Napredno</string>
@@ -97,4 +96,10 @@ Ako nije omogućeno, predložit će se aplikacija u prednjem planu iako je već 
   <string name="cancel">Odustani</string>
   <string name="add_to_home_screen_dialog_hint">Naslov prečaca</string>
   <string name="add_to_home_screen_error">Uređaj ne podržava prečace!</string>
+  <string name="pref_title_maintenance">Način održavanja na životu 🛟</string>
+  <string name="maintenance_mode_banner">Ova je aplikacija u načinu održavanja na životu. Dodirnite za pojedinosti i alternative.</string>
+  <string name="maintenance_mode_message">Ova je aplikacija u načinu održavanja na životu. Nastavit će se ažurirati za nove verzije Androida, ali ispravci grešaka i nove značajke neće se dodavati.\n\nPreporučujem prelazak na jednu od izvrsnih održavanih aplikacija otvorenog koda u nastavku:</string>
+  <string name="maintenance_app_urlcheck_summary">Sigurno provjerite i otvorite poveznice</string>
+  <string name="maintenance_app_linksheet_summary">Moderan upravljač poveznicama otvorenog koda</string>
+  <string name="maintenance_app_sidestep_summary">Preusmjerite društvene poveznice na alternativna sučelja</string>
 </resources>

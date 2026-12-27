@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">如果您喜歡 Open Link With，介意花一點時間賞我幾顆星★幫我評分嗎？感謝您的支持！</string>
   <string name="ask_for_rating_feedback">意見回饋？</string>
   <string name="ask_for_rating_feedback_message">您方便給我更多細節嗎？</string>
-  <string name="ask_for_rating_feedback_email_subject">回饋意見給 Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">評分</string>
   <string name="ask_for_rating_rating_message">煩請不吝在此應用程式的 Play 商店頁面裡的「為這個應用程式評分」段落底下賞我幾顆星★吧。\n\n感謝您的支持！🎉</string>
   <string name="pref_title_category_advanced">進階</string>
@@ -105,4 +104,10 @@
   <string name="cancel">取消</string>
   <string name="add_to_home_screen_dialog_hint">捷徑標題</string>
   <string name="add_to_home_screen_error">裝置不支援捷徑！</string>
+  <string name="pref_title_maintenance">維護保底模式 🛟</string>
+  <string name="maintenance_mode_banner">此應用程式處於維護保底模式。輕觸以查看詳細資訊和替代方案。</string>
+  <string name="maintenance_mode_message">此應用程式處於維護保底模式。它會繼續支援新的 Android 版本，但不會再修復錯誤或新增功能。\n\n建議改用以下維護良好的優秀開放原始碼應用程式：</string>
+  <string name="maintenance_app_urlcheck_summary">安全檢查並開啟連結</string>
+  <string name="maintenance_app_linksheet_summary">現代化的開放原始碼連結處理工具</string>
+  <string name="maintenance_app_sidestep_summary">將社群連結重新導向至替代前端</string>
 </resources>

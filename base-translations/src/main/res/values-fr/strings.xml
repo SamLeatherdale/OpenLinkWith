@@ -39,7 +39,6 @@
   <string name="pref_title_ask_for_rating">Si vous appréciez Open Link With, pourriez-vous prendre une minute pour l\'évaluer ? Merci pour votre soutien !</string>
   <string name="ask_for_rating_feedback">Des commentaires ?</string>
   <string name="ask_for_rating_feedback_message">Pourriez-vous me donner plus de détails?</string>
-  <string name="ask_for_rating_feedback_email_subject">Commentaires concernant Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Évaluer</string>
   <string name="ask_for_rating_rating_message">Veuillez trouver la section « Évaluer cette application » dans le Play Store pour noter.\n\nMerci pour le soutien ! 🎉</string>
   <string name="pref_title_category_advanced">Avancé</string>
@@ -106,4 +105,10 @@
   <string name="cancel">Annuler</string>
   <string name="add_to_home_screen_dialog_hint">Nom du raccourci</string>
   <string name="add_to_home_screen_error">Cet appareil ne supporte pas les raccourcis !</string>
+  <string name="pref_title_maintenance">Mode maintien en vie 🛟</string>
+  <string name="maintenance_mode_banner">Cette application est en mode maintien en vie. Appuyez pour plus de détails et d\'alternatives.</string>
+  <string name="maintenance_mode_message">Cette application est en mode maintien en vie. Elle continuera d\'être mise à jour pour les nouvelles versions d\'Android, mais aucun correctif ni nouvelle fonctionnalité ne sera ajouté.\n\nJe recommande de passer à l\'une des excellentes applications open source maintenues ci-dessous :</string>
+  <string name="maintenance_app_urlcheck_summary">Vérifiez et ouvrez les liens en toute sécurité</string>
+  <string name="maintenance_app_linksheet_summary">Gestionnaire de liens open source moderne</string>
+  <string name="maintenance_app_sidestep_summary">Redirigez les liens sociaux vers des interfaces alternatives</string>
 </resources>

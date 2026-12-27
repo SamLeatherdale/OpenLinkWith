@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">Si te gusta Open Link With, ¿Te importaría tomar un minuto para votar? ¡Gracias por el apoyo!</string>
   <string name="ask_for_rating_feedback">¿Comentarios?</string>
   <string name="ask_for_rating_feedback_message">¿Quieres darme más detalles?</string>
-  <string name="ask_for_rating_feedback_email_subject">Retroalimentación para Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Valorar</string>
   <string name="ask_for_rating_rating_message">Busca la sección \"Calificar esta aplicación\" en la Play Store para dar un rating.\n\nGracias por el apoyo! 🎉</string>
   <string name="pref_title_category_advanced">Avanzado</string>
@@ -105,4 +104,10 @@ Si no está habilitado, la aplicación en primer plano se sugerirá a pesar de q
   <string name="cancel">Cancelar</string>
   <string name="add_to_home_screen_dialog_hint">Título del acceso directo</string>
   <string name="add_to_home_screen_error">¡El dispositivo no soporta atajos!</string>
+  <string name="pref_title_maintenance">Modo de soporte vital 🛟</string>
+  <string name="maintenance_mode_banner">Esta aplicación está en modo de soporte vital. Toca para ver detalles y alternativas.</string>
+  <string name="maintenance_mode_message">Esta aplicación está en modo de soporte vital. Seguirá actualizándose para las nuevas versiones de Android, pero no se añadirán correcciones de errores ni nuevas funciones.\n\nRecomiendo cambiar a una de las excelentes aplicaciones de código abierto mantenidas que aparecen a continuación:</string>
+  <string name="maintenance_app_urlcheck_summary">Comprueba y abre enlaces de forma segura</string>
+  <string name="maintenance_app_linksheet_summary">Gestor de enlaces moderno de código abierto</string>
+  <string name="maintenance_app_sidestep_summary">Redirige enlaces sociales a frontends alternativos</string>
 </resources>

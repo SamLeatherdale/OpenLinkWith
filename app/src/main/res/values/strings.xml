@@ -31,4 +31,8 @@
   <string name="pref_key_source" translatable="false">pref_source</string>
   <string name="pref_key_market" translatable="false">pref_market</string>
   <string name="pref_key_version" translatable="false">pref_version</string>
+
+  <string name="feature_default_browser_message"><![CDATA[
+    In the next screen, please select <strong>Browser app</strong>, and then select <strong>Open Link With</strong> as the default browser.
+  ]]></string>
 </resources>

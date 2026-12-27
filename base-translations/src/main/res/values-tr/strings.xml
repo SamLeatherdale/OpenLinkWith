@@ -39,7 +39,6 @@
   <string name="pref_title_ask_for_rating">Open Link With\'i beğeniyorsanız, oy vermek için bir dakikanızı rica edebilir miyim? Destek için teşekkürler!</string>
   <string name="ask_for_rating_feedback">Öneri?</string>
   <string name="ask_for_rating_feedback_message">Şikayetinizle ilgili biraz ayrıntı verebilir misiniz?</string>
-  <string name="ask_for_rating_feedback_email_subject">Open Link With için Öneri</string>
   <string name="ask_for_rating_rating_positive_button">Oy Ver</string>
   <string name="ask_for_rating_rating_message">Oy vermek için, lütfen Play Store uygulamasında ilgili alanı bulun.\n\nDesteğiniz için teşekkürler! 🎉</string>
   <string name="pref_title_category_advanced">Gelişmiş</string>
@@ -103,4 +102,10 @@ Etkinleştirilmezse ön plandaki uygulama açık olsa da önerilmeye devam eder.
   <string name="cancel">İptal</string>
   <string name="add_to_home_screen_dialog_hint">Kısayol adı</string>
   <string name="add_to_home_screen_error">Cihaz kısayolları desteklemiyor!</string>
+  <string name="pref_title_maintenance">Yaşam desteği modu 🛟</string>
+  <string name="maintenance_mode_banner">Bu uygulama yaşam desteği modundadır. Ayrıntılar ve alternatifler için dokunun.</string>
+  <string name="maintenance_mode_message">Bu uygulama yaşam desteği modundadır. Yeni Android sürümleri için güncellenmeye devam edecek, ancak hata düzeltmeleri veya yeni özellikler eklenmeyecektir.\n\nAşağıdaki bakımı aktif olarak sürdürülen mükemmel açık kaynaklı uygulamalardan birine geçmenizi öneririm:</string>
+  <string name="maintenance_app_urlcheck_summary">Bağlantıları güvenle kontrol edin ve açın</string>
+  <string name="maintenance_app_linksheet_summary">Modern açık kaynaklı bağlantı işleyici</string>
+  <string name="maintenance_app_sidestep_summary">Sosyal medya bağlantılarını alternatif arayüzlere yönlendirin</string>
 </resources>

@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">Nếu bạn thích Open Link With, bạn có phiền khi dành một phút để đánh giá nó không?  Cảm ơn về sự hỗ trợ!</string>
   <string name="ask_for_rating_feedback">Phản hồi?</string>
   <string name="ask_for_rating_feedback_message">Bạn có muốn cho tôi biết thêm chi tiết?</string>
-  <string name="ask_for_rating_feedback_email_subject">Phản hồi cho Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Tỷ lệ</string>
   <string name="ask_for_rating_rating_message">Vui lòng tìm “Đánh giá ứng dụng này” trong Cửa hàng Play để xếp hạng.\n\nCảm ơn về sự hỗ trợ! 🎉</string>
   <string name="pref_title_category_advanced">Advanced</string>
@@ -107,4 +106,10 @@
   <string name="cancel">Hủy</string>
   <string name="add_to_home_screen_dialog_hint">Tên lối tắt</string>
   <string name="add_to_home_screen_error">Thiết bị không hỗ trợ lối tắt!</string>
+  <string name="pref_title_maintenance">Chế độ duy trì 🛟</string>
+  <string name="maintenance_mode_banner">Ứng dụng này đang ở chế độ duy trì. Nhấn để xem chi tiết và các lựa chọn thay thế.</string>
+  <string name="maintenance_mode_message">Ứng dụng này đang ở chế độ duy trì. Ứng dụng sẽ tiếp tục được cập nhật cho các phiên bản Android mới, nhưng sẽ không thêm bản sửa lỗi hay tính năng mới.\n\nTôi khuyên bạn nên chuyển sang một trong các ứng dụng mã nguồn mở tuyệt vời đang được duy trì dưới đây:</string>
+  <string name="maintenance_app_urlcheck_summary">Kiểm tra và mở liên kết an toàn</string>
+  <string name="maintenance_app_linksheet_summary">Trình xử lý liên kết mã nguồn mở hiện đại</string>
+  <string name="maintenance_app_sidestep_summary">Chuyển hướng liên kết mạng xã hội sang giao diện thay thế</string>
 </resources>

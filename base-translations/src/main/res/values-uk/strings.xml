@@ -41,7 +41,6 @@
   <string name="pref_title_ask_for_rating">If you enjoy Open Link With, would you mind taking a minute to rate it? Thanks for the support!</string>
   <string name="ask_for_rating_feedback">Зворотній зв\'язок?</string>
   <string name="ask_for_rating_feedback_message">Would you like to give me more details?</string>
-  <string name="ask_for_rating_feedback_email_subject">Feedback for Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Оцінити</string>
   <string name="ask_for_rating_rating_message">Please find “Rate this app” section in Play Store to give a rating.\n\nThanks for the support! 🎉</string>
   <string name="pref_title_category_advanced">Додатково</string>
@@ -108,4 +107,10 @@
   <string name="cancel">Завершити</string>
   <string name="add_to_home_screen_dialog_hint">Ім\'я ярлика</string>
   <string name="add_to_home_screen_error">Пристрій не підтримує ярлики!</string>
+  <string name="pref_title_maintenance">Режим підтримки життя 🛟</string>
+  <string name="maintenance_mode_banner">Цей застосунок перебуває в режимі підтримки життя. Торкніться для деталей і альтернатив.</string>
+  <string name="maintenance_mode_message">Цей застосунок перебуває в режимі підтримки життя. Він і надалі оновлюватиметься для нових версій Android, але виправлення помилок і нові функції не додаватимуться.\n\nРекомендую перейти на один із чудових підтримуваних застосунків із відкритим кодом нижче:</string>
+  <string name="maintenance_app_urlcheck_summary">Безпечно перевіряйте та відкривайте посилання</string>
+  <string name="maintenance_app_linksheet_summary">Сучасний обробник посилань із відкритим кодом</string>
+  <string name="maintenance_app_sidestep_summary">Переспрямовуйте посилання соцмереж на альтернативні інтерфейси</string>
 </resources>

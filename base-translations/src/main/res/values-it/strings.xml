@@ -39,7 +39,6 @@
   <string name="pref_title_ask_for_rating">Se ti piace Open Link With, ti dispiacerebbe prenderti un minuto per valutarlo? Grazie per il supporto!</string>
   <string name="ask_for_rating_feedback">Feedback?</string>
   <string name="ask_for_rating_feedback_message">Ti piacerebbe darmi maggiori dettagli?</string>
-  <string name="ask_for_rating_feedback_email_subject">Feedback per Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Valuta</string>
   <string name="ask_for_rating_rating_message">Per fornire una valutazione, consulta la sezione \"Valuta questa app\" nel Play Store.\n\nGrazie per il supporto! 🎉</string>
   <string name="pref_title_category_advanced">Avanzato</string>
@@ -106,4 +105,10 @@
   <string name="cancel">Annulla</string>
   <string name="add_to_home_screen_dialog_hint">Titolo della scorciatoia</string>
   <string name="add_to_home_screen_error">Il dispositivo non supporta le scorciatoie!</string>
+  <string name="pref_title_maintenance">Modalità di supporto vitale 🛟</string>
+  <string name="maintenance_mode_banner">Questa app è in modalità di supporto vitale. Tocca per dettagli e alternative.</string>
+  <string name="maintenance_mode_message">Questa app è in modalità di supporto vitale. Continuerà a essere aggiornata per le nuove versioni di Android, ma non verranno aggiunte correzioni di bug o nuove funzionalità.\n\nConsiglio di passare a una delle ottime app open source mantenute qui sotto:</string>
+  <string name="maintenance_app_urlcheck_summary">Controlla e apri i link in modo sicuro</string>
+  <string name="maintenance_app_linksheet_summary">Gestore di link open source moderno</string>
+  <string name="maintenance_app_sidestep_summary">Reindirizza i link social verso frontend alternativi</string>
 </resources>

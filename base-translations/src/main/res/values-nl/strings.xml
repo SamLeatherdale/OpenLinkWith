@@ -40,7 +40,6 @@
   <string name="pref_title_ask_for_rating">Als u Open Link With handig vindt, wilt u dan even tijd nemen voor een beoordeling? Bedankt voor de steun!</string>
   <string name="ask_for_rating_feedback">Reacties?</string>
   <string name="ask_for_rating_feedback_message">Wilt u mij meer informatie geven?</string>
-  <string name="ask_for_rating_feedback_email_subject">Reactie op Open Link With</string>
   <string name="ask_for_rating_rating_positive_button">Beoordeel</string>
   <string name="ask_for_rating_rating_message">Zoek naar \"Beoordeel deze app\" in de Play Store om een beoordeling te geven.\n\nBedankt voor de steun! 🎉</string>
   <string name="pref_title_category_advanced">Uitgebreid</string>
@@ -107,4 +106,10 @@
   <string name="cancel">Annuleren</string>
   <string name="add_to_home_screen_dialog_hint">Naam voor de snelkoppeling</string>
   <string name="add_to_home_screen_error">Het toestel staat snelkoppelingen niet toe!</string>
+  <string name="pref_title_maintenance">Ondersteuningsmodus 🛟</string>
+  <string name="maintenance_mode_banner">Deze app staat in de ondersteuningsmodus. Tik voor details en alternatieven.</string>
+  <string name="maintenance_mode_message">Deze app staat in de ondersteuningsmodus. De app wordt bijgewerkt voor nieuwe Android-versies, maar er worden geen bugfixes of nieuwe functies meer toegevoegd.\n\nIk raad aan om over te stappen op een van de uitstekende onderhouden open-source apps hieronder:</string>
+  <string name="maintenance_app_urlcheck_summary">Controleer en open links veilig</string>
+  <string name="maintenance_app_linksheet_summary">Moderne open-source linkverwerker</string>
+  <string name="maintenance_app_sidestep_summary">Stuur social-medialinks door naar alternatieve frontends</string>
 </resources>
