@@ -1,7 +1,7 @@
-- Android 17 (API 37) support, minSdk 24, and life-support banner.
+- Android 17 (API 37) support, requires minimum Android 7, and life-support banner.
 - Hardened redirect unshortening and removed legacy site URL fixers.
-- Fixed edge-to-edge insets, predictive back navigation (#20), and Settings task stack.
-- Fixed non-HTTP(S) URLs and added opt-in Media file links (#12).
-- Added share-sheet fallback when no app matches (#23).
-- Fixed clipboard refresh (#14) and home screen OOM bug (#11).
-- Refreshed resolver UI (#17), added Korean and per-app language config.
+- Fixed edge-to-edge insets, predictive back navigation, and Settings task stack.
+- Fixed non-HTTP(S) URLs and added opt-in Media file links.
+- Added share-sheet fallback when no app matches.
+- Fixed clipboard refresh and home screen memory spike.
+- Refreshed resolver UI, added Korean and per-app language config.
