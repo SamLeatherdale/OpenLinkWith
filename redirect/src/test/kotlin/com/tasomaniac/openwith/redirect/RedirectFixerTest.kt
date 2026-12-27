@@ -135,6 +135,94 @@ class RedirectFixerTest {
     }
 
     @Test
+    fun givenMetaRefreshInCommentOrScriptShouldNotFollow() {
+        given {
+            enqueue(
+                MockResponse()
+                    .setResponseCode(200)
+                    .addHeader("Content-Type", "text/html")
+                    .setBody(
+                        "<html><head>" +
+                            "<!-- <meta http-equiv=\"refresh\" content=\"0;url=/commented\"> -->" +
+                            "<script>var s = '<meta http-equiv=\"refresh\" content=\"0;url=/scripted\">';</script>" +
+                            "</head></html>"
+                    )
+            )
+        }.thenResolve {
+            assertNoErrors()
+            val result = values().single()
+            assertEquals(server.url("original"), result.url)
+            assertTrue(result.completed)
+        }
+    }
+
+    @Test
+    fun givenUnclosedCommentBeforeMetaRefreshShouldNotFollow() {
+        given {
+            enqueue(
+                MockResponse()
+                    .setResponseCode(200)
+                    .addHeader("Content-Type", "text/html")
+                    .setBody("<html><head><!-- <meta http-equiv=\"refresh\" content=\"0;url=/truncated\">")
+            )
+        }.thenResolve {
+            assertNoErrors()
+            val result = values().single()
+            assertEquals(server.url("original"), result.url)
+            assertTrue(result.completed)
+        }
+    }
+
+    @Test
+    fun givenMetaRefreshInNoscriptShouldStillFollow() {
+        given {
+            enqueue(
+                MockResponse()
+                    .setResponseCode(200)
+                    .addHeader("Content-Type", "text/html")
+                    .setBody(
+                        "<html><head>" +
+                            "<!-- ignored --><noscript><meta http-equiv=\"refresh\" content=\"0;url=/noscript\"></noscript>" +
+                            "</head></html>"
+                    )
+            )
+            enqueue(noRedirect())
+        }.then {
+            assertUrlWithPath("noscript")
+        }
+    }
+
+    @Test
+    fun givenTransientHttpErrorShouldKeepRetryable() {
+        given {
+            enqueue(MockResponse().setResponseCode(503))
+        }.thenResolve {
+            assertNoErrors()
+            val result = values().single()
+            assertEquals(server.url("original"), result.url)
+            assertFalse(result.completed)
+        }
+    }
+
+    @Test
+    fun givenTruncatedHtmlBodyFailureShouldKeepRetryable() {
+        given {
+            enqueue(
+                MockResponse()
+                    .setResponseCode(200)
+                    .addHeader("Content-Type", "text/html")
+                    .setBody("<html><head>")
+                    .setHeader("Content-Length", "1024")
+            )
+        }.thenResolve {
+            assertNoErrors()
+            val result = values().single()
+            assertEquals(server.url("original"), result.url)
+            assertFalse(result.completed)
+        }
+    }
+
+    @Test
     fun givenGoogleUrlRedirectShouldUnwrapAndFollowTarget() {
         server.enqueue(redirectTo("final"))
         server.enqueue(noRedirect())

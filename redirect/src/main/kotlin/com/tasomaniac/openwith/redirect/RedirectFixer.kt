@@ -97,29 +97,35 @@ class RedirectFixer(
         this.call = call
         return try {
             call.execute().use { response ->
-                val nextUrl = when {
-                    response.isRedirect -> response.header("Location")?.let { url.resolve(it) }
-                    response.isSuccessful -> extractMetaRefreshUrl(url, response)
-                    else -> null
+                when {
+                    response.isRedirect -> {
+                        val nextUrl = response.header("Location")?.let { url.resolve(it) }
+                        if (nextUrl != null) RedirectStep.Next(nextUrl) else RedirectStep.Done
+                    }
+                    response.isSuccessful -> {
+                        val nextUrl = extractMetaRefreshUrl(url, response)
+                        if (nextUrl != null) RedirectStep.Next(nextUrl) else RedirectStep.Done
+                    }
+                    isTransientFailure(response.code) -> RedirectStep.Error
+                    else -> RedirectStep.Done
                 }
-                if (nextUrl != null) RedirectStep.Next(nextUrl) else RedirectStep.Done
             }
         } catch (ignored: IOException) {
             RedirectStep.Error
         }
     }
 
+    private fun isTransientFailure(code: Int): Boolean =
+        code == 408 || code == 429 || code in 500..599
+
     private fun extractMetaRefreshUrl(baseUrl: HttpUrl, response: Response): HttpUrl? {
         val contentType = response.header("Content-Type") ?: return null
         if (!contentType.contains("text/html", ignoreCase = true)) {
             return null
         }
-        val bodyPrefix = try {
-            response.peekBody(MAX_META_REFRESH_BYTES).string()
-        } catch (ignored: IOException) {
-            return null
-        }
-        for (metaMatch in META_TAG_REGEX.findAll(bodyPrefix)) {
+        val bodyPrefix = response.peekBody(MAX_META_REFRESH_BYTES).string()
+        val activeHtml = INACTIVE_HTML_REGEX.replace(bodyPrefix, "")
+        for (metaMatch in META_TAG_REGEX.findAll(activeHtml)) {
             val tag = metaMatch.value
             val httpEquiv = HTTP_EQUIV_REGEX.firstNonEmptyGroup(tag)
             if (!"refresh".equals(httpEquiv, ignoreCase = true)) continue
@@ -149,6 +155,10 @@ class RedirectFixer(
         private const val DEFAULT_MAX_REDIRECTS = 10
         private const val MAX_META_REFRESH_BYTES = 8L * 1024L
 
+        private val INACTIVE_HTML_REGEX = Regex(
+            "<!--.*?(?:-->|$)|<(script|style)\\b[^>]*>.*?(?:</\\1\\s*>|$)",
+            setOf(RegexOption.IGNORE_CASE, RegexOption.DOT_MATCHES_ALL)
+        )
         private val META_TAG_REGEX = Regex("<meta\\b[^>]*>", RegexOption.IGNORE_CASE)
         private val HTTP_EQUIV_REGEX = Regex(
             "http-equiv\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s>]+))",
