@@ -44,10 +44,13 @@ class PreferredAppsActivity : DaggerAppCompatActivity(), ItemClickListener, AppR
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_preferred_apps)
 
-        val rootView = findViewById<View>(android.R.id.content)
-        ViewCompat.setOnApplyWindowInsetsListener(rootView) { view, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(bottom = systemBars.bottom)
+        val rootView = findViewById<View>(R.id.main_content)
+        val toolbar = findViewById<View>(R.id.toolbar)
+        val insetMask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        ViewCompat.setOnApplyWindowInsetsListener(rootView) { _, insets ->
+            val bars = insets.getInsets(insetMask)
+            toolbar.updatePadding(left = bars.left, right = bars.right)
+            recyclerView.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
             insets
         }
 

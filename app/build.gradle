@@ -111,7 +111,7 @@ dependencies {
   implementation project(':redirect')
   implementation project(':resolver')
 
-  implementation 'androidx.preference:preference-ktx:1.1.1'
+  implementation 'androidx.preference:preference-ktx:1.2.1'
   implementation 'androidx.sharetarget:sharetarget:1.2.0-rc01'
 
   implementation "com.squareup.okhttp3:okhttp:$versions.okHttp"

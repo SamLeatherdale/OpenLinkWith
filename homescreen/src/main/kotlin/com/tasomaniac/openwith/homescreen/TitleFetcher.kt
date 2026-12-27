@@ -28,14 +28,27 @@ class TitleFetcher @Inject constructor(private val client: OkHttpClient) {
         val httpUrl = url.toHttpUrlOrNull() ?: return
         call = client.newCall(request(httpUrl)).apply {
             enqueue(object : Callback {
-                override fun onFailure(call: Call, e: IOException) = onFailure()
+                override fun onFailure(call: Call, e: IOException) {
+                    if (!call.isCanceled()) onFailure()
+                }
 
                 override fun onResponse(call: Call, response: Response) {
+                    if (call.isCanceled()) {
+                        response.close()
+                        return
+                    }
                     if (!response.isSuccessful) {
+                        response.close()
                         Timber.tag("Network").e("Fail with response: %s", response)
                         onFailure()
                     } else {
-                        response.body!!.use { body -> onSuccess(body.extractTitle()) }
+                        val body = response.body
+                        if (body == null) {
+                            response.close()
+                            onFailure()
+                        } else {
+                            body.use { onSuccess(it.extractTitle()) }
+                        }
                     }
                 }
             })
@@ -48,30 +61,33 @@ class TitleFetcher @Inject constructor(private val client: OkHttpClient) {
             .header("User-Agent", "Mozilla/5.0 (Android; Mobile; rv:13.0) Gecko/13.0 Firefox/13.0")
             .build()
 
-    @Suppress("NestedBlockDepth")
-    private fun ResponseBody.extractTitle(): String? {
+    internal fun ResponseBody.extractTitle(): String? {
         val source = source()
-        val pattern = Pattern.compile(TITLE_PATTERN)
+        val pattern = Pattern.compile(TITLE_PATTERN, Pattern.CASE_INSENSITIVE)
+        var bytesRead = 0L
 
-        var line = source.readUtf8Line()
-        while (line != null) {
+        while (bytesRead < MAX_BYTES) {
+            val line = source.readUtf8Line() ?: break
+            bytesRead += line.length + 1
             val matcher = pattern.matcher(line)
-            if (!matcher.find()) {
-                continue
+            if (matcher.find()) {
+                for (i in 1..matcher.groupCount()) {
+                    val match = matcher.group(i)
+                    if (match != null) return match
+                }
             }
-
-            for (i in 1..matcher.groupCount()) {
-                val match = matcher.group(i)
-                if (match != null) return match
+            if (line.contains("</head>", ignoreCase = true)) {
+                break
             }
-            line = source.readUtf8Line()
         }
         return null
     }
 
     companion object {
+        private const val MAX_BYTES = 256L * 1024L
+
         @Suppress("MaxLineLength")
         private const val TITLE_PATTERN =
-            "<title(?:\\s.*)?>(.+)</title>|<meta\\s*property=\"og:title\"\\s*content=\"(.*)\".*>|<meta\\s*content=\"(.*)\"\\s*property=\"og:title\".*>"
+            "<title(?:\\s[^>]*)?>([^<]+)</title>|<meta\\s+property=\"og:title\"\\s+content=\"([^\"]*)\"[^>]*>|<meta\\s+content=\"([^\"]*)\"\\s+property=\"og:title\"[^>]*>"
     }
 }

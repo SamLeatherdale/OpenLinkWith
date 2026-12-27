@@ -40,11 +40,16 @@ class SettingsActivity :
         setContentView(binding.root)
         setSupportActionBar(binding.toolbar)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(bottom = systemBars.bottom)
+        val insetMask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val bars = insets.getInsets(insetMask)
+            binding.toolbar.updatePadding(left = bars.left, right = bars.right)
+            binding.fragmentContainer.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
             insets
         }
+
+        supportFragmentManager.addOnBackStackChangedListener { updateUpButton() }
+        updateUpButton()
 
         if (savedInstanceState == null) {
             supportFragmentManager.commit {
@@ -55,13 +60,27 @@ class SettingsActivity :
         }
     }
 
+    private fun updateUpButton() {
+        supportActionBar?.setDisplayHomeAsUpEnabled(supportFragmentManager.backStackEntryCount > 0)
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        if (supportFragmentManager.backStackEntryCount > 0) {
+            supportFragmentManager.popBackStack()
+            return true
+        }
+        return super.onSupportNavigateUp()
+    }
+
     override fun setTitle(titleId: Int) {
         super.setTitle(titleId)
         binding.collapsingToolbar.title = getString(titleId)
+        updateUpButton()
     }
 
     override fun onResume() {
         super.onResume()
+        updateUpButton()
         sharedPreferences.registerOnSharedPreferenceChangeListener(this)
     }
 
@@ -71,12 +90,21 @@ class SettingsActivity :
     }
 
     override fun onPreferenceStartFragment(caller: PreferenceFragmentCompat, pref: Preference): Boolean {
-        if (pref.fragment == ToggleFeatureActivity::class.java.name) {
+        val fragmentName = pref.fragment ?: return false
+        if (fragmentName == ToggleFeatureActivity::class.java.name) {
             ToggleFeatureActivity.startWith(this, pref)
             return true
         }
         supportFragmentManager.commit {
-            val fragment = supportFragmentManager.fragmentFactory.instantiate(classLoader, pref.fragment)
+            setReorderingAllowed(true)
+            // Use Animator resources (not R.anim) so AndroidX Fragment supports predictive back seeking.
+            setCustomAnimations(
+                android.R.animator.fade_in,
+                android.R.animator.fade_out,
+                android.R.animator.fade_in,
+                android.R.animator.fade_out
+            )
+            val fragment = supportFragmentManager.fragmentFactory.instantiate(classLoader, fragmentName)
             replace(R.id.fragment_container, fragment)
             addToBackStack(null)
         }

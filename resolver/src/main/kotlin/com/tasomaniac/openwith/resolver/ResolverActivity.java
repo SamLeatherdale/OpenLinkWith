@@ -19,6 +19,7 @@ import android.annotation.SuppressLint;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
+import android.content.res.Configuration;
 import android.net.Uri;
 import android.os.Bundle;
 import android.provider.Settings;
@@ -32,14 +33,14 @@ import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.StringRes;
+import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
+import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.tasomaniac.openwith.HeaderAdapter;
 import com.tasomaniac.openwith.SimpleTextViewHolder;
-
-import java.util.Objects;
 
 import javax.annotation.Nullable;
 import javax.inject.Inject;
@@ -90,12 +91,32 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
     public void displayData(IntentResolverResult result) {
         setContentView(result.getFilteredItem() != null ? R.layout.resolver_list_with_default : R.layout.resolver_list);
 
-        View contentPanel = findViewById(R.id.contentPanel);
+        boolean isNightMode = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
+                == Configuration.UI_MODE_NIGHT_YES;
+        WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView())
+                .setAppearanceLightNavigationBars(!isNightMode);
 
-        // Set up window insets for the content panel
+        ResolverDrawerLayout contentPanel = findViewById(R.id.contentPanel);
+        View bottomSheetFooter = findViewById(
+                result.getFilteredItem() != null ? R.id.resolver_list : R.id.button_bar);
+        final int baseFooterPaddingBottom = bottomSheetFooter.getPaddingBottom();
+        final int basePanelPaddingLeft = contentPanel.getPaddingLeft();
+        final int basePanelPaddingRight = contentPanel.getPaddingRight();
+        final int insetMask = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
+
+        // Extend the bottom sheet background behind the navigation bar instead of padding the transparent drawer.
         ViewCompat.setOnApplyWindowInsetsListener(contentPanel, (view, windowInsets) -> {
-            int bottom = windowInsets.getInsets(WindowInsetsCompat.Type.navigationBars()).bottom;
-            view.setPadding(view.getPaddingLeft(), view.getPaddingTop(), view.getPaddingRight(), bottom);
+            Insets bars = windowInsets.getInsets(insetMask);
+            view.setPadding(
+                    basePanelPaddingLeft + bars.left,
+                    view.getPaddingTop(),
+                    basePanelPaddingRight + bars.right,
+                    0);
+            bottomSheetFooter.setPadding(
+                    bottomSheetFooter.getPaddingLeft(),
+                    bottomSheetFooter.getPaddingTop(),
+                    bottomSheetFooter.getPaddingRight(),
+                    baseFooterPaddingBottom + bars.bottom);
             return windowInsets;
         });
 
@@ -108,8 +129,9 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
         urlView.setText(intent.getDataString());
 
         boolean alreadyUnshortened = intent.getBooleanExtra("com.tasomaniac.openwith.resolver.UNSHORT", false);
+        String scheme = intent.getScheme();
 
-        if (!alreadyUnshortened && (Objects.equals(intent.getScheme(), "http") || Objects.equals(intent.getScheme(), "https"))) {
+        if (!alreadyUnshortened && ("http".equalsIgnoreCase(scheme) || "https".equalsIgnoreCase(scheme))) {
             Button unshorten = findViewById(R.id.button_unshorten);
             unshorten.setVisibility(View.VISIBLE);
             unshorten.setOnClickListener((v) -> listener.onUnshorten());
@@ -119,8 +141,7 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
 
         setupList(result, result.getShowExtended());
         setupFilteredItem(result.getFilteredItem());
-        ResolverDrawerLayout rdl = findViewById(R.id.contentPanel);
-        rdl.setOnDismissedListener(this::finish);
+        contentPanel.setOnDismissedListener(this::finish);
         findViewById(R.id.button_always).setOnClickListener(v -> listener.onActionButtonClick(true));
         findViewById(R.id.button_once).setOnClickListener(v -> listener.onActionButtonClick(false));
 

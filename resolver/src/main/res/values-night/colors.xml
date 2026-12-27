@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="resolver_background">#FF2C2C2C</color>
+  <color name="resolver_link_bg">#FF3D3D3D</color>
+  <color name="resolver_divider">#1FFFFFFF</color>
+  <color name="resolver_drag_handle">#66B2B2B2</color>
+</resources>

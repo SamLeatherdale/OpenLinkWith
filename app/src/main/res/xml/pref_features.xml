@@ -31,4 +31,9 @@
     android:title="@string/pref_title_feature_caller_app"
     android:fragment="com.tasomaniac.openwith.settings.advanced.features.ToggleFeatureActivity" />
 
+  <Preference
+    android:key="@string/pref_key_feature_media_links"
+    android:title="@string/pref_title_feature_media_links"
+    android:fragment="com.tasomaniac.openwith.settings.advanced.features.ToggleFeatureActivity" />
+
 </PreferenceScreen>

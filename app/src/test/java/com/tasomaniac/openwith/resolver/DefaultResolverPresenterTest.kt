@@ -67,7 +67,8 @@ class DefaultResolverPresenterTest {
     }
 
     @Test
-    fun givenEmptyResolveListAndNoFilteredItemShouldDisplayWarningAndDismiss() {
+    fun givenEmptyResolveListWithNoUrlShouldDisplayWarningAndDismiss() {
+        given(sourceIntent.dataString).willReturn(null)
         val listener = captureIntentResolverListener()
         reset(view)
 
@@ -75,6 +76,20 @@ class DefaultResolverPresenterTest {
 
         then(view).should().toast(R.string.empty_resolver_activity)
         then(navigation).should().dismiss()
+        then(view).shouldHaveNoMoreInteractions()
+    }
+
+    @Test
+    fun givenEmptyResolveListWithUrlShouldToastAndOpenSystemShareSheet() {
+        val url = "sftp://nas.local/movie.mkv"
+        given(sourceIntent.dataString).willReturn(url)
+        val listener = captureIntentResolverListener()
+        reset(view)
+
+        listener.onIntentResolved(EMPTY_DATA)
+
+        then(view).should().toast(R.string.empty_resolver_activity_share_fallback)
+        then(navigation).should().openSystemShareSheet(url)
         then(view).shouldHaveNoMoreInteractions()
     }
 

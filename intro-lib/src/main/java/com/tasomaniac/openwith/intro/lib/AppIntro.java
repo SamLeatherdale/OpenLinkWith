@@ -39,10 +39,13 @@ public abstract class AppIntro extends DaggerAppCompatActivity {
         setContentView(R.layout.intro_layout);
 
         View rootView = findViewById(android.R.id.content);
+        View pagerContainer = findViewById(R.id.view_pager);
+        View bottomBar = findViewById(R.id.bottom);
+        int insetMask = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
         ViewCompat.setOnApplyWindowInsetsListener(rootView, (view, insets) -> {
-            int bottom = insets.getInsets(WindowInsetsCompat.Type.systemBars()).bottom;
-            view.setPadding(view.getPaddingLeft(), view.getPaddingTop(),
-                           view.getPaddingRight(), bottom);
+            androidx.core.graphics.Insets bars = insets.getInsets(insetMask);
+            pagerContainer.setPadding(bars.left, bars.top, bars.right, 0);
+            bottomBar.setPadding(bars.left, 0, bars.right, bars.bottom);
             return insets;
         });
 

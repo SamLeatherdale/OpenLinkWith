@@ -33,9 +33,12 @@ class ToggleFeatureActivity : DaggerAppCompatActivity() {
         binding = ToggleFeatureActivityBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { view, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(bottom = systemBars.bottom)
+        val insetMask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        ViewCompat.setOnApplyWindowInsetsListener(binding.root) { _, insets ->
+            val bars = insets.getInsets(insetMask)
+            binding.toolbar.updatePadding(left = bars.left, right = bars.right)
+            binding.featureToggleContainer.updatePadding(left = bars.left, right = bars.right)
+            binding.featureScrollView.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
             insets
         }
 

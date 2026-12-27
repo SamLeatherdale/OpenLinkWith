@@ -8,6 +8,7 @@
   <com.google.android.material.appbar.AppBarLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:fitsSystemWindows="true"
     android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
     <androidx.appcompat.widget.Toolbar
@@ -18,15 +19,12 @@
   </com.google.android.material.appbar.AppBarLayout>
 
   <FrameLayout
+    android:id="@+id/featureToggleContainer"
     android:layout_width="match_parent"
     android:layout_height="?actionBarSize"
     android:addStatesFromChildren="true"
+    android:background="@color/feature_switch_background"
     android:foreground="?selectableItemBackground">
-
-    <View
-      android:layout_width="match_parent"
-      android:layout_height="wrap_content"
-      android:background="@color/feature_switch_background" />
 
     <com.google.android.material.switchmaterial.SwitchMaterial
       android:id="@+id/featureToggle"
@@ -38,8 +36,11 @@
   </FrameLayout>
 
   <ScrollView
+    android:id="@+id/featureScrollView"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="0dp"
+    android:layout_weight="1"
+    android:clipToPadding="false"
     android:fillViewport="true">
 
     <LinearLayout

@@ -53,6 +53,13 @@ enum class Feature(
         string.pref_details_feature_caller_app,
         prefKey = "pref_feature_caller_app",
         defaultValue = false
+    ),
+    MEDIA_LINKS(
+        string.pref_title_feature_media_links,
+        string.pref_details_feature_media_links,
+        className = "com.tasomaniac.openwith.MediaLinksActivity",
+        prefKey = "pref_feature_media_links",
+        defaultValue = false
     )
 }
 

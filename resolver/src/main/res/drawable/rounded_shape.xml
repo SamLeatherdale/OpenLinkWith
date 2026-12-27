@@ -1,16 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
   android:shape="rectangle">
 
-  <solid android:color="@color/window_background" />
-
-  <stroke
-    android:width="2dp"
-    android:color="@color/window_background" />
-
-  <padding
-    android:left="5dp"
-    android:top="5dp" />
-
-  <corners android:topLeftRadius="20dp" android:topRightRadius="20dp" />
+  <solid android:color="@color/resolver_background" />
+  <corners
+    android:topLeftRadius="26dp"
+    android:topRightRadius="26dp" />
 
 </shape>

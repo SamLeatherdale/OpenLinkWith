@@ -1,37 +1,45 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+  xmlns:app="http://schemas.android.com/apk/res-auto"
   android:id="@+id/link_info"
   android:layout_width="match_parent"
   android:layout_height="wrap_content"
   android:background="@drawable/rounded_shape"
   android:orientation="vertical"
-  android:paddingLeft="12dp"
+  android:paddingHorizontal="16dp"
   android:paddingTop="8dp"
-  android:paddingRight="12dp"
-  android:paddingBottom="8dp">
+  android:paddingBottom="4dp"
+  app:layout_alwaysShow="true">
+
+  <View
+    android:layout_width="36dp"
+    android:layout_height="4dp"
+    android:layout_gravity="center_horizontal"
+    android:layout_marginBottom="12dp"
+    android:background="@drawable/resolver_drag_handle" />
 
   <TextView
     android:id="@+id/link_url"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:background="@drawable/resolver_link_bg"
+    android:ellipsize="middle"
     android:maxLines="2"
-    android:paddingStart="?attr/listPreferredItemPaddingLeft"
-    android:paddingTop="8dp"
-    android:paddingEnd="?attr/listPreferredItemPaddingRight"
-    android:paddingBottom="8dp"
-    android:textAppearance="?android:attr/textAppearanceMedium" />
+    android:paddingHorizontal="16dp"
+    android:paddingVertical="10dp"
+    android:textColor="?android:attr/textColorSecondary"
+    android:textSize="13sp" />
 
   <LinearLayout
     android:id="@+id/link_info_button_bar"
     style="?attr/buttonBarStyle"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/window_background"
     android:gravity="end|center_vertical"
     android:measureWithLargestChild="true"
     android:orientation="horizontal"
-    android:paddingLeft="12dp"
-    android:paddingRight="12dp">
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
 
     <Button
       android:id="@+id/button_unshorten"
@@ -55,5 +63,5 @@
   <View
     android:layout_width="match_parent"
     android:layout_height="1dp"
-    android:background="?attr/dividerVertical" />
+    android:background="@color/resolver_divider" />
 </LinearLayout>

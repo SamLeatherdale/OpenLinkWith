@@ -1,6 +1,7 @@
 package com.tasomaniac.openwith.resolver;
 
 import android.app.Activity;
+import android.content.ComponentName;
 import android.content.Intent;
 import android.widget.Toast;
 
@@ -37,6 +38,28 @@ class ResolverNavigation implements ResolverView.Navigation {
     public void startPreferred(Intent intent, CharSequence appLabel) {
         displayWarning(intent, appLabel);
         Intents.startActivityFixingIntent(activity, intent);
+    }
+
+    @Override
+    public void openSystemShareSheet(String url) {
+        if (activity.isFinishing()) {
+            return;
+        }
+        Intent sendIntent = new Intent(Intent.ACTION_SEND)
+                .setType("text/plain")
+                .putExtra(Intent.EXTRA_TEXT, url);
+        Intent chooser = Intent.createChooser(sendIntent, null);
+        ComponentName[] excluded = new ComponentName[]{
+                new ComponentName(activity.getPackageName(), "com.tasomaniac.openwith.ShareToOpenWith"),
+                new ComponentName(activity.getPackageName(), "com.tasomaniac.openwith.homescreen.AddToHomeScreen")
+        };
+        chooser.putExtra(Intent.EXTRA_EXCLUDE_COMPONENTS, excluded);
+        try {
+            activity.startActivity(chooser);
+        } catch (Exception e) {
+            Timber.e(e);
+        }
+        dismiss();
     }
 
     private void displayWarning(Intent intent, CharSequence appLabel) {

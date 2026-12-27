@@ -39,6 +39,8 @@
     android:fullBackupContent="true"
     android:icon="@mipmap/ic_launcher_main"
     android:label="@string/app_name"
+    android:enableOnBackInvokedCallback="true"
+    android:localeConfig="@xml/locales_config"
     android:roundIcon="@mipmap/ic_launcher_main"
     android:supportsRtl="true"
     android:theme="@style/Theme.OpenWith"
@@ -48,7 +50,7 @@
       android:name=".settings.SettingsActivity"
       android:clearTaskOnLaunch="true"
       android:exported="true"
-      android:launchMode="singleInstance">
+      android:launchMode="singleTask">
       <intent-filter>
         <action android:name="android.intent.action.MAIN" />
 
@@ -59,18 +61,16 @@
     <activity
       android:name=".preferred.PreferredAppsActivity"
       android:label="@string/title_preferred_apps"
-      android:launchMode="singleInstance"
       android:parentActivityName=".settings.SettingsActivity" />
 
     <activity
       android:name=".browser.PreferredBrowserActivity"
       android:label="@string/browser_title"
-      android:launchMode="singleInstance"
       android:parentActivityName=".settings.SettingsActivity" />
 
     <activity
       android:name=".settings.advanced.features.ToggleFeatureActivity"
-      android:launchMode="singleInstance" />
+      android:parentActivityName=".settings.SettingsActivity" />
 
     <activity
       android:name=".ShareToOpenWith"
@@ -134,6 +134,62 @@
         <data android:scheme="https" />
         <data android:scheme="http" />
 
+      </intent-filter>
+    </activity-alias>
+
+    <activity-alias
+      android:name=".MediaLinksActivity"
+      android:enabled="false"
+      android:exported="true"
+      android:label="@string/open_with"
+      android:targetActivity=".ShareToOpenWith">
+
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+
+        <data android:scheme="https" android:mimeType="video/*" />
+        <data android:scheme="http" android:mimeType="video/*" />
+        <data android:scheme="https" android:mimeType="audio/*" />
+        <data android:scheme="http" android:mimeType="audio/*" />
+      </intent-filter>
+
+      <intent-filter android:autoVerify="false">
+        <action android:name="android.intent.action.VIEW" />
+
+        <category android:name="android.intent.category.DEFAULT" />
+        <category android:name="android.intent.category.BROWSABLE" />
+
+        <data android:scheme="https" />
+        <data android:scheme="http" />
+        <data android:host="*" />
+        <data android:pathPattern=".*\\.mp4" />
+        <data android:pathPattern=".*\\.mkv" />
+        <data android:pathPattern=".*\\.webm" />
+        <data android:pathPattern=".*\\.mov" />
+        <data android:pathPattern=".*\\.mp3" />
+        <data android:pathPattern=".*\\.m4a" />
+        <data android:pathPattern=".*\\.flac" />
+        <data android:pathSuffix=".mp4" tools:targetApi="s" />
+        <data android:pathSuffix=".mkv" tools:targetApi="s" />
+        <data android:pathSuffix=".webm" tools:targetApi="s" />
+        <data android:pathSuffix=".mov" tools:targetApi="s" />
+        <data android:pathSuffix=".mp3" tools:targetApi="s" />
+        <data android:pathSuffix=".m4a" tools:targetApi="s" />
+        <data android:pathSuffix=".flac" tools:targetApi="s" />
+      </intent-filter>
+
+      <intent-filter>
+        <action android:name="android.intent.action.VIEW" />
+
+        <category android:name="android.intent.category.DEFAULT" />
+
+        <data android:scheme="content" android:mimeType="video/*" />
+        <data android:scheme="content" android:mimeType="audio/*" />
+        <data android:scheme="file" android:mimeType="video/*" />
+        <data android:scheme="file" android:mimeType="audio/*" />
       </intent-filter>
     </activity-alias>
 

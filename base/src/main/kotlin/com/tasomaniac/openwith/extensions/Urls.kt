@@ -11,43 +11,45 @@ private val URL_PATTERN = Pattern.compile(
     Pattern.CASE_INSENSITIVE
 )
 
+private val SCHEME_WITH_AUTHORITY_PATTERN = Pattern.compile("^[a-zA-Z][a-zA-Z0-9+.-]*://")
+private val NON_AUTHORITY_SCHEME_PATTERN = Pattern.compile("^(mailto|magnet|tel|sms|geo|data):", Pattern.CASE_INSENSITIVE)
+
 fun Intent.extractUrlFrom(reader: ShareCompat.IntentReader): String? {
-    var text: CharSequence? = dataString
-    if (text == null) {
-        text = reader.text
+    val data = dataString
+    if (data != null && hasUriScheme(data)) {
+        return data
     }
-    if (text == null) {
-        text = getExtraSelectedText(this)
-    }
+    val text: CharSequence? = data ?: reader.text ?: getExtraSelectedText(this)
     val firstUrl = text?.findFirstUrl()
     return fixHttpPrefix(firstUrl)
 }
 
 fun CharSequence.findFirstUrl(): String? {
     val matcher = URL_PATTERN.matcher(this)
-    if (!matcher.find()) {
+    return if (matcher.find()) {
+        matcher.group()
+    } else {
+        null
+    }
+}
+
+internal fun hasUriScheme(url: String): Boolean {
+    return SCHEME_WITH_AUTHORITY_PATTERN.matcher(url).find() ||
+        NON_AUTHORITY_SCHEME_PATTERN.matcher(url).find()
+}
+
+internal fun fixHttpPrefix(url: String?): String? {
+    if (url == null) {
         return null
     }
-    val url = matcher.group()
-    return if (url.startsWith("content://") || url.startsWith("file://")) {
-        null
-    } else {
+    return if (hasUriScheme(url)) {
         url
+    } else {
+        "https://$url"
     }
 }
 
 @SuppressLint("InlinedApi")
 private fun getExtraSelectedText(intent: Intent): CharSequence? {
     return intent.getCharSequenceExtra(Intent.EXTRA_PROCESS_TEXT)
-}
-
-private fun fixHttpPrefix(url: String?): String? {
-    if (url == null) {
-        return null
-    }
-    return if (url.startsWith("http")) {
-        url
-    } else {
-        "https://$url"
-    }
 }

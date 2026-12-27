@@ -17,6 +17,7 @@
     ]]></string>
   <string name="error_invalid_url">The shared content did not have any valid URLs.</string>
   <string name="empty_resolver_activity">No other application found to handle the URL.</string>
+  <string name="empty_resolver_activity_share_fallback" tools:ignore="MissingTranslation">No other application found to handle the URL. Opening share sheet…</string>
   <string name="warning_open_link_with_name">Opening link with %s.</string>
 
   <string name="pref_title_maintenance">Life-support mode 🛟</string>
@@ -116,6 +117,12 @@
     Example: When sharing from browser, browser will not be suggested again. If no native app is found, you will see a warning message.
     <br>
     If not enabled, the foreground application will be suggested even though it is already open.
+  ]]></string>
+  <string name="pref_title_feature_media_links" tools:ignore="MissingTranslation">Media file links</string>
+  <string name="pref_details_feature_media_links" tools:ignore="MissingTranslation"><![CDATA[
+    When enabled, <strong>Open Link With</strong> offers to handle video and audio links (such as <code>.mp4</code>, <code>.mkv</code>, <code>.webm</code>, <code>.mov</code>, <code>.mp3</code>, <code>.m4a</code>, <code>.flac</code>) and <code>video/*</code> or <code>audio/*</code> intents.<br>
+    <br>
+    This lets you choose between opening a media file in a player, streaming in a browser, or handing it off to a download manager.
   ]]></string>
   <string name="feature_default_browser_message"><![CDATA[
     In the next window, please select <strong>Open Link With</strong>, and then select <strong>Always</strong>.
