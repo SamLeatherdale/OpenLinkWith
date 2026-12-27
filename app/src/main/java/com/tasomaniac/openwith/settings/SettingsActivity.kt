@@ -15,6 +15,7 @@ import com.tasomaniac.openwith.data.prefs.BooleanPreference
 import com.tasomaniac.openwith.data.prefs.TutorialShown
 import com.tasomaniac.openwith.databinding.ActivitySettingsBinding
 import com.tasomaniac.openwith.intro.IntroActivity
+import com.tasomaniac.openwith.settings.advanced.features.ToggleFeatureActivity
 import dagger.android.support.DaggerAppCompatActivity
 import javax.inject.Inject
 
@@ -70,6 +71,10 @@ class SettingsActivity :
     }
 
     override fun onPreferenceStartFragment(caller: PreferenceFragmentCompat, pref: Preference): Boolean {
+        if (pref.fragment == ToggleFeatureActivity::class.java.name) {
+            ToggleFeatureActivity.startWith(this, pref)
+            return true
+        }
         supportFragmentManager.commit {
             val fragment = supportFragmentManager.fragmentFactory.instantiate(classLoader, pref.fragment)
             replace(R.id.fragment_container, fragment)

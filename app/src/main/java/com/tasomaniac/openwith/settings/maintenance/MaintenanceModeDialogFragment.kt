@@ -9,9 +9,6 @@ import android.view.LayoutInflater
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatDialogFragment
 import androidx.core.net.toUri
-import androidx.core.os.bundleOf
-import androidx.fragment.app.setFragmentResult
-import androidx.preference.PreferenceManager
 import com.tasomaniac.openwith.BuildConfig
 import com.tasomaniac.openwith.R
 import com.tasomaniac.openwith.data.Analytics
@@ -49,14 +46,6 @@ class MaintenanceModeDialogFragment : AppCompatDialogFragment() {
         return AlertDialog.Builder(requireContext())
             .setTitle(string.pref_title_maintenance)
             .setView(view)
-            .setNeutralButton(string.dont_show_again) { _, _ ->
-                PreferenceManager.getDefaultSharedPreferences(requireContext())
-                    .edit()
-                    .putBoolean(PREF_KEY_HIDDEN, true)
-                    .apply()
-                analytics.sendEvent("MaintenanceMode", "Dismiss", "DontShowAgain")
-                setFragmentResult(REQUEST_KEY_HIDDEN, bundleOf())
-            }
             .setPositiveButton(android.R.string.ok, null)
             .create()
     }
@@ -69,9 +58,6 @@ class MaintenanceModeDialogFragment : AppCompatDialogFragment() {
     }
 
     companion object {
-        const val REQUEST_KEY_HIDDEN = "maintenance_mode_hidden"
-        const val PREF_KEY_HIDDEN = "pref_maintenance_mode_hidden"
-
         private const val URLCHECK_PLAY_URL =
             "https://play.google.com/store/apps/details?id=com.trianguloy.urlchecker"
         private const val URLCHECK_FLOSS_URL = "https://github.com/TrianguloY/URLCheck"

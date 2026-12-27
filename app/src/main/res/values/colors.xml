@@ -1,7 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
   <color name="error_color">#FFDD2C00</color>
-  <color name="keep_android_open_banner_background">#FFD32F2F</color>
-  <color name="keep_android_open_banner_text">#FFFFFFFF</color>
-  <color name="keep_android_open_banner_link">#FFFFCDD2</color>
+  <color name="maintenance_banner_background">#FFFFA000</color>
+  <color name="maintenance_banner_text">#FF212121</color>
 </resources>

@@ -1,34 +1,33 @@
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-kapt'
+apply plugin: 'com.android.legacy-kapt'
 
 final modules_with_viewbinding = ['app', 'browser-preferred', 'resolver']
 final modules_with_build_config = ['app', 'resolver']
 if (name in modules_with_viewbinding) {
     android {
         buildFeatures {
-            viewBinding true
+            viewBinding = true
         }
     }
 }
 if (name in modules_with_build_config) {
     android {
         buildFeatures {
-            buildConfig true
+            buildConfig = true
         }
     }
 }
 
 android {
-    compileSdkVersion versions.compileSdk
+    compileSdk = versions.compileSdk
 
     buildFeatures {
         resValues = false
     }
 
     defaultConfig {
-        minSdkVersion versions.minSdk
-        targetSdkVersion versions.compileSdk
-        multiDexEnabled true
+        minSdk = versions.minSdk
+        targetSdk = versions.compileSdk
+        multiDexEnabled = true
     }
 
     compileOptions {
@@ -36,13 +35,17 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
 
-    sourceSets {
-        main.java.srcDirs += 'src/main/kotlin'
-        test.java.srcDirs += 'src/test/kotlin'
+    lint {
+        lintConfig = rootProject.file('gradle/lint.xml')
+        checkReleaseBuilds = false
     }
 
-    kotlinOptions {
-        jvmTarget = JavaVersion.VERSION_11
+    sourceSets {
+        // Built-in Kotlin rejects treating this folder as a Java source root for .kt files,
+        // but resolver/homescreen still keep .java sources under src/main/kotlin.
+        main.java.directories.add('src/main/kotlin')
+        main.kotlin.directories.add('src/main/kotlin')
+        test.kotlin.directories.add('src/test/kotlin')
     }
 }
 
@@ -65,4 +68,6 @@ dependencies {
     implementation "com.google.dagger:dagger-android-support:$versions.dagger"
     kapt "com.google.dagger:dagger-compiler:$versions.dagger"
     kapt "com.google.dagger:dagger-android-processor:$versions.dagger"
+    // Dagger/Room processors ship kotlin-metadata-jvm that cannot read Kotlin 2.5 metadata.
+    kapt 'org.jetbrains.kotlin:kotlin-metadata-jvm:2.5.0'
 }

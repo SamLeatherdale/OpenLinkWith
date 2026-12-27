@@ -19,9 +19,8 @@
   <string name="empty_resolver_activity">No other application found to handle the URL.</string>
   <string name="warning_open_link_with_name">Opening link with %s.</string>
 
-  <string name="pref_title_category_maintenance">Notice</string>
   <string name="pref_title_maintenance">Life-support mode 🛟</string>
-  <string name="pref_summary_maintenance">This app is in life-support mode - tap for details</string>
+  <string name="maintenance_mode_banner">This app is in life-support mode. Tap for details and alternatives.</string>
   <string name="maintenance_mode_message">This app is in life-support mode. It will continue to be updated for new Android versions, but bug fixes or new features will not be added.\n\nI recommend switching to one of the excellent maintained open source apps below:</string>
   <string name="maintenance_app_urlcheck_title" translatable="false">URLCheck</string>
   <string name="maintenance_app_urlcheck_summary">Check and open links safely</string>
@@ -151,7 +150,4 @@
   <string name="add_to_home_screen_dialog_hint">Shortcut title</string>
   <string name="add_to_home_screen_error">Device does not support shortcuts!</string>
 
-  <string name="keep_android_open_banner">Google will soon change how you install FOSS apps:\nhttps://keepandroidopen.org/</string>
-  <string name="keep_android_open_url" translatable="false">https://keepandroidopen.org/</string>
-  <string name="dont_show_again">Don\'t show again</string>
 </resources>

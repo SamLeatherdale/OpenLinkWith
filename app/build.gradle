@@ -45,8 +45,10 @@ android {
     applicationId 'com.samleatherdale.openwith'
     versionCode versions.versionCode
     versionName versions.versionName
-    resourceConfigurations += ['ar', 'de', 'en', 'es', 'fi', 'fr', 'hi', 'hr', 'in', 'it', 'iw', 'ja', 'ko', 'nl', 'pl', 'pt-rBR', 'pt-rPT', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh-rCN', 'zh-rTW']
+  }
 
+  androidResources {
+    localeFilters += ['ar', 'de', 'en', 'es', 'fi', 'fr', 'hi', 'hr', 'in', 'it', 'iw', 'ja', 'ko', 'nl', 'pl', 'pt-rBR', 'pt-rPT', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh-rCN', 'zh-rTW']
   }
 
   signingConfigs {
@@ -84,7 +86,7 @@ android {
     }
   }
 
-  flavorDimensions 'store'
+  flavorDimensions = ['store']
   productFlavors {
     floss {
       applicationIdSuffix '.floss'
@@ -96,7 +98,6 @@ android {
 
 configurations {
   implementation.exclude module: 'support-v4'
-  compile.exclude module: 'support-v4'
 }
 
 dependencies {

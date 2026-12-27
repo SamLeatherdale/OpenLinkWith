@@ -3,24 +3,48 @@ on:
   push:
     branches:
       - master
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build signed Play release bundle without uploading to Google Play"
+        type: boolean
+        default: true
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: false
+permissions:
+  contents: read
 jobs:
   release:
     runs-on: ubuntu-latest
+    environment: production
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-java@v4
+      - uses: actions/checkout@v7.0.1
+      - run: .github/scripts/lint-changelog.sh
+      - uses: ruby/setup-ruby@v1.349.0
         with:
-          distribution: 'temurin'
-          java-version-file: .java-version
-          cache: 'gradle'
-      # https://developer.android.com/tools/variables
-      - name: Create local.properties
-        run: echo "sdk.dir=$ANDROID_HOME" > local.properties
+          ruby-version: "3.4"
+          bundler-cache: true
       - run: .github/scripts/encode.sh decode
         env:
           APP_GOOGLE_SERVICES_JSON: ${{ secrets.APP_GOOGLE_SERVICES_JSON }}
           FASTLANE_IAM_KEY_JSON: ${{ secrets.FASTLANE_IAM_KEY_JSON }}
           GRADLE_RELEASE_KEYSTORE: ${{ secrets.GRADLE_RELEASE_KEYSTORE }}
           GRADLE_RELEASE_SIGNING: ${{ secrets.GRADLE_RELEASE_SIGNING }}
-      - run: .github/scripts/lint-changelog.sh
-      - run: .github/scripts/release.sh
+      - id: check
+        name: Check Play track for pending release
+        if: inputs.dry_run != true
+        run: bundle exec fastlane check_release
+      - uses: actions/setup-java@v6.3.0
+        if: inputs.dry_run == true || steps.check.outputs.has_pending == 'true'
+        with:
+          distribution: "temurin"
+          java-version-file: .java-version
+      - uses: gradle/actions/setup-gradle@v6.5.0
+        if: inputs.dry_run == true || steps.check.outputs.has_pending == 'true'
+      - name: Build Play release bundle (dry run)
+        if: inputs.dry_run == true
+        run: bundle exec fastlane buildPlayRelease
+      - name: Build and upload pending release
+        if: inputs.dry_run != true && steps.check.outputs.has_pending == 'true'
+        run: .github/scripts/release.sh
