@@ -37,6 +37,7 @@ class RedirectFixer(
 
     @Volatile private var call: Call? = null
     @Volatile private var lastUrl: HttpUrl? = null
+    @Volatile private var cancelled = false
 
     data class RedirectResult(
         val url: HttpUrl,
@@ -48,13 +49,19 @@ class RedirectFixer(
 
     fun resolveRedirects(url: HttpUrl): Single<RedirectResult> {
         this.lastUrl = url
+        this.cancelled = false
         return Single
             .fromCallable { doFollowRedirects(url) }
             .timeout(timeoutInSec.toLong(), SECONDS)
-            .doOnError { call?.cancel() }
+            .doOnError { cancel() }
             .onErrorReturn { RedirectResult(lastUrl ?: url, completed = false) }
-            .doOnDispose { call?.cancel() }
+            .doOnDispose { cancel() }
             .compose(scheduling.forSingle())
+    }
+
+    private fun cancel() {
+        cancelled = true
+        call?.cancel()
     }
 
     private fun doFollowRedirects(startUrl: HttpUrl): RedirectResult {
@@ -62,7 +69,7 @@ class RedirectFixer(
         var currentUrl = startUrl
         var redirectsFollowed = 0
 
-        while (redirectsFollowed < maxRedirects && visited.add(currentUrl)) {
+        while (!cancelled && redirectsFollowed < maxRedirects && visited.add(currentUrl)) {
             val unwrapped = unwrapKnownRedirect(currentUrl)
             if (unwrapped != null) {
                 currentUrl = unwrapped
@@ -95,6 +102,10 @@ class RedirectFixer(
     private fun fetchNextUrl(url: HttpUrl): RedirectStep {
         val call = client.newCall(request(url))
         this.call = call
+        if (cancelled) {
+            call.cancel()
+            return RedirectStep.Error
+        }
         return try {
             call.execute().use { response ->
                 when {
@@ -176,7 +187,9 @@ class RedirectFixer(
             } else {
                 ""
             }
-            attrs.putIfAbsent(name, value)
+            if (!attrs.containsKey(name)) {
+                attrs[name] = value
+            }
         }
         return attrs
     }
