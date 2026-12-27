@@ -9,8 +9,8 @@ buildscript {
     ext.versions = [
             compileSdk : 37, // Android 17
             minSdk     : 24, // Android 7.0 (Nougat)
-            versionCode: 30500,
-            versionName: "3.5.0",
+            versionCode: 30600,
+            versionName: "3.6.0",
 
             dagger     : '2.57.2',
             lifecycle  : '2.4.0',
