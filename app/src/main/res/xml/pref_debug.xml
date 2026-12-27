@@ -58,10 +58,6 @@
       android:summary="smb://server/share/video.mp4"/>
 
     <Preference
-      android:title="File URI (share)"
-      android:summary="file:///storage/emulated/0/Download/video.mp4"/>
-
-    <Preference
       android:title="Content URI (share)"
       android:summary="content://com.android.providers.media.documents/document/video%3A123"/>
 

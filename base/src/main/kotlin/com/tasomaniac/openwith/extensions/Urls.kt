@@ -17,7 +17,8 @@ private val NON_AUTHORITY_SCHEME_PATTERN = Pattern.compile("^(mailto|magnet|tel|
 fun Intent.extractUrlFrom(reader: ShareCompat.IntentReader): String? {
     val data = dataString
     if (data != null && hasUriScheme(data)) {
-        return data
+        // file:// URIs fail with FileUriExposedException across apps on Android 7+.
+        return if (data.startsWith("file://", ignoreCase = true)) null else data
     }
     val text: CharSequence? = data ?: reader.text ?: getExtraSelectedText(this)
     val firstUrl = text?.findFirstUrl()
@@ -26,10 +27,14 @@ fun Intent.extractUrlFrom(reader: ShareCompat.IntentReader): String? {
 
 fun CharSequence.findFirstUrl(): String? {
     val matcher = URL_PATTERN.matcher(this)
-    return if (matcher.find()) {
-        matcher.group()
-    } else {
+    if (!matcher.find()) {
+        return null
+    }
+    val url = matcher.group()
+    return if (url.startsWith("file://", ignoreCase = true)) {
         null
+    } else {
+        url
     }
 }
 

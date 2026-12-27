@@ -46,7 +46,7 @@ internal class DefaultResolverPresenter @Inject constructor(
             if (displayActivityInfo.packageName().isCaller()) return
 
             try {
-                val preferredIntent = Intent(Intent.ACTION_VIEW, uri)
+                val preferredIntent = Intent(sourceIntent)
                     .setComponent(preferredApp.componentName)
                 navigation.startPreferred(preferredIntent, displayActivityInfo.displayLabel)
                 view.dismiss()

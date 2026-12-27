@@ -74,6 +74,10 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
     };
 
     private Listener listener = Listener.EMPTY;
+    private boolean hasFilteredItem;
+    private int bottomInset;
+    private int listBasePaddingBottom;
+    private int buttonBarBasePaddingBottom;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -89,7 +93,8 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
 
     @SuppressLint("ClickableViewAccessibility") @Override
     public void displayData(IntentResolverResult result) {
-        setContentView(result.getFilteredItem() != null ? R.layout.resolver_list_with_default : R.layout.resolver_list);
+        hasFilteredItem = result.getFilteredItem() != null;
+        setContentView(hasFilteredItem ? R.layout.resolver_list_with_default : R.layout.resolver_list);
 
         boolean isNightMode = (getResources().getConfiguration().uiMode & Configuration.UI_MODE_NIGHT_MASK)
                 == Configuration.UI_MODE_NIGHT_YES;
@@ -97,26 +102,25 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
                 .setAppearanceLightNavigationBars(!isNightMode);
 
         ResolverDrawerLayout contentPanel = findViewById(R.id.contentPanel);
-        View bottomSheetFooter = findViewById(
-                result.getFilteredItem() != null ? R.id.resolver_list : R.id.button_bar);
-        final int baseFooterPaddingBottom = bottomSheetFooter.getPaddingBottom();
+        View resolverList = findViewById(R.id.resolver_list);
+        View buttonBar = findViewById(R.id.button_bar);
+        listBasePaddingBottom = resolverList.getPaddingBottom();
+        buttonBarBasePaddingBottom = buttonBar.getPaddingBottom();
         final int basePanelPaddingLeft = contentPanel.getPaddingLeft();
         final int basePanelPaddingRight = contentPanel.getPaddingRight();
         final int insetMask = WindowInsetsCompat.Type.systemBars() | WindowInsetsCompat.Type.displayCutout();
 
         // Extend the bottom sheet background behind the navigation bar instead of padding the transparent drawer.
+        // Keep the inset on resolver_list until setupActionButtons() makes button_bar visible (HomeScreen flow leaves it GONE).
         ViewCompat.setOnApplyWindowInsetsListener(contentPanel, (view, windowInsets) -> {
             Insets bars = windowInsets.getInsets(insetMask);
+            bottomInset = bars.bottom;
             view.setPadding(
                     basePanelPaddingLeft + bars.left,
                     view.getPaddingTop(),
                     basePanelPaddingRight + bars.right,
                     0);
-            bottomSheetFooter.setPadding(
-                    bottomSheetFooter.getPaddingLeft(),
-                    bottomSheetFooter.getPaddingTop(),
-                    bottomSheetFooter.getPaddingRight(),
-                    baseFooterPaddingBottom + bars.bottom);
+            updateBottomFooterInset();
             return windowInsets;
         });
 
@@ -201,6 +205,26 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
     public void setupActionButtons() {
         ViewGroup buttonLayout = findViewById(R.id.button_bar);
         buttonLayout.setVisibility(View.VISIBLE);
+        updateBottomFooterInset();
+    }
+
+    private void updateBottomFooterInset() {
+        View resolverList = findViewById(R.id.resolver_list);
+        View buttonBar = findViewById(R.id.button_bar);
+        if (resolverList == null || buttonBar == null) {
+            return;
+        }
+        boolean insetOnButtonBar = !hasFilteredItem && buttonBar.getVisibility() == View.VISIBLE;
+        resolverList.setPadding(
+                resolverList.getPaddingLeft(),
+                resolverList.getPaddingTop(),
+                resolverList.getPaddingRight(),
+                listBasePaddingBottom + (insetOnButtonBar ? 0 : bottomInset));
+        buttonBar.setPadding(
+                buttonBar.getPaddingLeft(),
+                buttonBar.getPaddingTop(),
+                buttonBar.getPaddingRight(),
+                buttonBarBasePaddingBottom + (insetOnButtonBar ? bottomInset : 0));
     }
 
     @Override

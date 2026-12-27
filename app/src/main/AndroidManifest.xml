@@ -165,6 +165,7 @@
         <data android:scheme="https" />
         <data android:scheme="http" />
         <data android:host="*" />
+        <!-- pathPattern matches single-dot paths on API 24-30; pathSuffix handles multi-dot paths on API 31+. -->
         <data android:pathPattern=".*\\.mp4" />
         <data android:pathPattern=".*\\.mkv" />
         <data android:pathPattern=".*\\.webm" />
@@ -188,8 +189,6 @@
 
         <data android:scheme="content" android:mimeType="video/*" />
         <data android:scheme="content" android:mimeType="audio/*" />
-        <data android:scheme="file" android:mimeType="video/*" />
-        <data android:scheme="file" android:mimeType="audio/*" />
       </intent-filter>
     </activity-alias>
 

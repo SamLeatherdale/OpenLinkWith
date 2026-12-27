@@ -4,7 +4,6 @@
   <locale android:name="de" />
   <locale android:name="en" />
   <locale android:name="es" />
-  <locale android:name="fi" />
   <locale android:name="fr" />
   <locale android:name="hi" />
   <locale android:name="hr" />
