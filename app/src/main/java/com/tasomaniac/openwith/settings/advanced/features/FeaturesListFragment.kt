@@ -3,7 +3,6 @@ package com.tasomaniac.openwith.settings.advanced.features
 import android.content.Context
 import android.os.Bundle
 import androidx.annotation.Keep
-import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.tasomaniac.openwith.data.Analytics
 import com.tasomaniac.openwith.translations.R
@@ -11,9 +10,7 @@ import dagger.android.support.AndroidSupportInjection
 import javax.inject.Inject
 
 @Keep
-class FeaturesListFragment :
-    PreferenceFragmentCompat(),
-    PreferenceFragmentCompat.OnPreferenceStartFragmentCallback {
+class FeaturesListFragment : PreferenceFragmentCompat() {
 
     @Inject lateinit var settings: FeaturesListSettings
     @Inject lateinit var analytics: Analytics
@@ -44,12 +41,5 @@ class FeaturesListFragment :
     override fun onDestroy() {
         settings.release()
         super.onDestroy()
-    }
-
-    override fun getCallbackFragment() = this
-
-    override fun onPreferenceStartFragment(caller: PreferenceFragmentCompat, pref: Preference): Boolean {
-        ToggleFeatureActivity.startWith(requireActivity(), pref)
-        return true
     }
 }

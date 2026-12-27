@@ -24,7 +24,6 @@ class SettingsModule {
     @ElementsIntoSet
     @Suppress("LongParameterList")
     fun settings(
-        keepAndroidOpen: KeepAndroidOpenSettings,
         clipboard: ClipboardSettings,
         askForRating: AskForRatingSettings,
         maintenance: MaintenanceModeSettings,
@@ -34,7 +33,6 @@ class SettingsModule {
         usageAccess: UsageAccessSettings,
         other: OtherSettings
     ): Set<Settings> = setOf(
-        keepAndroidOpen,
         clipboard,
         askForRating,
         maintenance,

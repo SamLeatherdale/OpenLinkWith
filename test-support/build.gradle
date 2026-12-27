@@ -7,6 +7,6 @@ android {
 dependencies {
     api 'junit:junit:4.13.2'
     api 'org.assertj:assertj-core:3.21.0'
-    api 'org.mockito:mockito-core:4.2.0'
+    api 'org.mockito:mockito-core:5.25.0'
     api 'com.nhaarman.mockitokotlin2:mockito-kotlin:2.2.0'
 }

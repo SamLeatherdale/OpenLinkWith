@@ -1,6 +1,15 @@
 #!/bin/bash
 set -euo pipefail
 
+# Cross-platform base64 encode (no line wrapping)
+base64_encode() {
+  if [[ "$OSTYPE" == "darwin"* ]]; then
+    base64 -i "$1"
+  else
+    base64 -w 0 "$1"
+  fi
+}
+
 # Hardcoded list of files
 files=(
     "app/google-services.json"
@@ -8,11 +17,6 @@ files=(
     "gradle/release.keystore"
     "gradle/release.signing"
 )
-
-# Empty the output directory
-rm -rf out
-# Create the output directory if it doesn't exist
-mkdir -p out
 
 # Function to translate file path to environment variable name
 translate_var_name() {
@@ -22,24 +26,20 @@ translate_var_name() {
 
 # Function to encode files to base64 and write them to new files in the 'out' directory
 encode_files() {
-  local test_mode=${1:-false}
+  rm -rf out
+  mkdir -p out
   for file in "${files[@]}"; do
     if [ -f "$file" ]; then
       local var_name
       var_name=$(translate_var_name "$file")
       local encoded_content
-      encoded_content=$(base64 -w 0 "$file")
-      echo "$encoded_content" > "out/$var_name"
+      encoded_content=$(base64_encode "$file")
+      printf '%s\n' "$encoded_content" > "out/$var_name"
       echo "Encoded content written to out/$var_name"
-      # Also save to GitHub Actions
-      if [ "$test_mode" = false ]; then
-        gh secret set "$var_name" -b "$encoded_content"
-      fi
       # Also save to environment variable
       export "$var_name"="$encoded_content"
     else
-      echo "File $file does not exist."
-      exit 1
+      echo "Skipping $file (file does not exist)."
     fi
   done
 }
@@ -51,22 +51,22 @@ decode_files() {
     local var_name
     var_name=$(translate_var_name "$file")
     local encoded_content
-    encoded_content=$(eval echo "\$$var_name")
+    encoded_content="${!var_name:-}"
     if [ -n "$encoded_content" ]; then
       if [ "$test_mode" = true ]; then
         echo "Decoded content for $file:"
-        echo "$encoded_content" | base64 --decode
+        printf '%s' "$encoded_content" | base64 --decode
       else
         local out_file="$file"
         local out_dir
         out_dir=$(dirname "$out_file")
         mkdir -p "$out_dir"
-        echo "$encoded_content" | base64 --decode > "$out_file"
+        printf '%s' "$encoded_content" | base64 --decode > "$out_file"
+        chmod 600 "$out_file"
         echo "Decoded content written to $out_file"
       fi
     else
-      echo "Environment variable $var_name is not set."
-      exit 1
+      echo "Skipping $file (environment variable $var_name not set)"
     fi
   done
 }
@@ -87,7 +87,7 @@ case $mode in
     decode_files
     ;;
   test)
-    encode_files true
+    encode_files
     decode_files true
     ;;
   *)

@@ -1,6 +1,9 @@
 # This file contains the fastlane.tools configuration
 # You can find the documentation at https://docs.fastlane.tools
 #
+# You can run actions using:
+# bundle exec fastlane <action>
+#
 # For a list of all available actions, check out
 #
 #     https://docs.fastlane.tools/actions
@@ -15,46 +18,81 @@
 
 default_platform(:android)
 
+@repo_root = File.expand_path("..", __dir__)
+
+def current_version_code
+  env_version = ENV["VERSION_CODE"]
+  return env_version.to_i if env_version && !env_version.empty?
+
+  build_gradle = File.read(File.join(@repo_root, "build.gradle"))
+  match = build_gradle.match(/versionCode:\s*(\d+)/)
+  UI.user_error!("Could not find versionCode in build.gradle") unless match
+  match[1].to_i
+end
+
+def published_version_code
+  google_play_track_version_codes(
+    track: "internal"
+  ).first.to_i
+end
+
+def needs_publish?
+  current_version = current_version_code
+  publish_version = published_version_code
+
+  UI.message("Published: #{publish_version}, Current: #{current_version}")
+  if publish_version >= current_version
+    UI.important("Version code already published, skipping upload")
+    return false
+  end
+
+  true
+end
+
 platform :android do
-  desc "Runs all the tests"
+  desc "Runs lint and unit tests"
   lane :test do
     gradle(
-      tasks: ["lintFlossDebug"]
-      # , "testDebugUnitTest", "testFlossDebugUnitTest"]
+      tasks: [
+        ":app:lintFlossDebug",
+        ":app:testFlossDebugUnitTest",
+        ":resolver:testDebugUnitTest",
+        ":redirect:testDebugUnitTest"
+      ]
     )
   end
 
   desc "Build Play bundle"
   lane :buildPlayRelease do
-    gradle(
-      task: "bundle",
-      build_type: "Release",
-      flavor: "Play"
-    )
+    gradle(tasks: [":app:bundlePlayRelease"])
   end
 
   desc "Build Floss APK"
   lane :buildFlossRelease do
-    gradle(
-        task: "assemble",
-        build_type: "Release",
-        flavor: "Floss"
-    )
+    gradle(tasks: [":app:assembleFlossRelease"])
+  end
+
+  desc "Check Google Play track and write pending release status to GITHUB_OUTPUT"
+  lane :check_release do
+    has_pending = needs_publish?
+
+    if has_pending
+      UI.message("Pending release: version code #{current_version_code}")
+    else
+      UI.important("Version code already published, skipping build and upload")
+    end
+
+    output_path = ENV["GITHUB_OUTPUT"]
+    if output_path && !output_path.empty?
+      File.open(output_path, "a") do |file|
+        file.puts("has_pending=#{has_pending}")
+      end
+    end
   end
 
   desc "Release a new version to Google Play"
   lane :release do
-    # Convert current version to integer
-    current_version = ENV["VERSION_CODE"].to_i
-    publish_version = google_play_track_version_codes(
-      track: "internal"
-    ).first
-
-    UI.message("Published: #{publish_version}, Current: #{current_version}")
-    if publish_version >= current_version
-      UI.important("Version code already published, skipping upload")
-      exit(0)
-    end
+    next unless needs_publish?
 
     buildPlayRelease
     supply(

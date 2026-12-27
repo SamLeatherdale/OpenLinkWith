@@ -1,6 +1,7 @@
 apply plugin: 'com.android.library'
 
 android {
-    compileSdkVersion versions.compileSdk
+    compileSdk = versions.compileSdk
     namespace 'com.tasomaniac.openwith.translations'
+    enableKotlin = false
 }

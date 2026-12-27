@@ -11,7 +11,7 @@ import com.nhaarman.mockitokotlin2.doReturn
 import com.nhaarman.mockitokotlin2.eq
 import com.nhaarman.mockitokotlin2.mock
 import com.nhaarman.mockitokotlin2.reset
-import com.tasomaniac.openwith.R
+import com.tasomaniac.openwith.translations.R
 import com.tasomaniac.openwith.data.PreferredAppDao
 import com.tasomaniac.openwith.resolver.preferred.PreferredResolver
 import com.tasomaniac.openwith.test.testScheduling
@@ -24,7 +24,7 @@ import org.mockito.BDDMockito.then
 
 class DefaultResolverPresenterTest {
 
-    private val view = mock<ResolverView>()
+    private val view = mock<ResolverActivity>()
     private val resources = mock<Resources>()
     private val uri = mock<Uri> {
         on { host } doReturn "host"
@@ -35,7 +35,7 @@ class DefaultResolverPresenterTest {
     private val dao = mock<PreferredAppDao> {
         on { preferredAppByHost(any()) } doReturn Maybe.empty()
     }
-    private val navigation = mock<ResolverNavigation>()
+    private val navigation = mock<ResolverView.Navigation>()
     private val intentResolver = mock<IntentResolver> {
         on { sourceIntent } doReturn sourceIntent
     }
@@ -79,33 +79,39 @@ class DefaultResolverPresenterTest {
     }
 
     @Test
-    fun givenSingleResolveListWithNoFilteredItemShouldStartFirstItem() {
+    fun givenSingleResolveListWithNoFilteredItemShouldDisplayData() {
+        givenResources()
         val listener = captureIntentResolverListener()
         reset(view)
         val intent = mock<Intent>()
         val label = "label"
         val item = givenDisplayResolveInfoWithIntentAndLabel(intent, label)
+        val result = dataWith(item)
 
-        listener.onIntentResolved(dataWith(item))
+        listener.onIntentResolved(result)
 
-        then(navigation).should().startPreferred(intent, label)
-        then(navigation).should().dismiss()
-        then(view).shouldHaveNoInteractions()
+        then(view).should().displayData(result)
+        then(view).should().setTitle("fixed")
+        then(view).should().setupActionButtons()
+        then(navigation).shouldHaveNoInteractions()
     }
 
     @Test
-    fun givenEmptyResolveListWithFilteredItemShouldStartFirstItem() {
+    fun givenEmptyResolveListWithFilteredItemShouldDisplayData() {
+        givenResourcesFiltered()
         val listener = captureIntentResolverListener()
         reset(view)
         val intent = mock<Intent>()
         val label = "label"
         val filteredItem = givenDisplayResolveInfoWithIntentAndLabel(intent, label)
+        val result = dataWith(emptyList(), filteredItem)
 
-        listener.onIntentResolved(dataWith(emptyList(), filteredItem))
+        listener.onIntentResolved(result)
 
-        then(navigation).should().startPreferred(intent, label)
-        then(navigation).should().dismiss()
-        then(view).shouldHaveNoInteractions()
+        then(view).should().displayData(result)
+        then(view).should().setTitle("filtered")
+        then(view).should().setupActionButtons()
+        then(navigation).shouldHaveNoInteractions()
     }
 
     @Test
@@ -188,6 +194,7 @@ class DefaultResolverPresenterTest {
 
     @Test
     fun givenNoFilteredItemActionButtonShouldStartLastClickedItem() {
+        givenResources()
         val listener = captureViewListener()
         val resolverListener = captureIntentResolverListener()
 
@@ -203,6 +210,7 @@ class DefaultResolverPresenterTest {
 
     @Test
     fun givenNoFilteredItemActionButtonShouldBeEnabledWhenItemClicked() {
+        givenResources()
         val listener = captureViewListener()
         val resolverListener = captureIntentResolverListener()
 
@@ -215,6 +223,7 @@ class DefaultResolverPresenterTest {
 
     @Test
     fun givenNoFilteredShouldStoreLastSelectedWhenItemClicked() {
+        givenResources()
         val listener = captureViewListener()
         val resolverListener = captureIntentResolverListener()
 
@@ -228,6 +237,7 @@ class DefaultResolverPresenterTest {
 
     @Test
     fun givenNoFilteredShouldStartItemWhenItemClickedTwice() {
+        givenResources()
         val listener = captureViewListener()
         val resolverListener = captureIntentResolverListener()
         val intent = mock<Intent>()
