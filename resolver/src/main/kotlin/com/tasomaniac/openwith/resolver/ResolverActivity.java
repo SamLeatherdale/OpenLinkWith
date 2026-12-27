@@ -38,7 +38,6 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.tasomaniac.openwith.HeaderAdapter;
 import com.tasomaniac.openwith.SimpleTextViewHolder;
-import com.tasomaniac.openwith.util.IntentFixer;
 
 import java.util.Objects;
 
@@ -110,7 +109,7 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
 
         boolean alreadyUnshortened = intent.getBooleanExtra("com.tasomaniac.openwith.resolver.UNSHORT", false);
 
-        if (!alreadyUnshortened && Objects.equals(intent.getScheme(), "http") || Objects.equals(intent.getScheme(), "https")) {
+        if (!alreadyUnshortened && (Objects.equals(intent.getScheme(), "http") || Objects.equals(intent.getScheme(), "https"))) {
             Button unshorten = findViewById(R.id.button_unshorten);
             unshorten.setVisibility(View.VISIBLE);
             unshorten.setOnClickListener((v) -> listener.onUnshorten());
@@ -256,7 +255,7 @@ public class ResolverActivity extends DaggerAppCompatActivity implements
     public void displayAddToHomeScreenDialog(DisplayActivityInfo activityInfo, Intent intent) {
         Intent data = new Intent();
         data.putExtra(RESULT_EXTRA_INFO, activityInfo);
-        data.putExtra(RESULT_EXTRA_INTENT, IntentFixer.fixIntents(this, intent));
+        data.putExtra(RESULT_EXTRA_INTENT, intent);
         setResult(RESULT_OK, data);
         finish();
     }
