@@ -28,6 +28,8 @@ interface ResolverView {
 
         void startPreferred(Intent intent, CharSequence appLabel);
 
+        void openSystemShareSheet(String url);
+
         void dismiss();
     }
 

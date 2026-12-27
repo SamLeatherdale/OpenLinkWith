@@ -15,7 +15,7 @@
   <LinearLayout
     android:id="@+id/bottom"
     android:layout_width="match_parent"
-    android:layout_height="64dp"
+    android:layout_height="wrap_content"
     android:gravity="bottom"
     android:orientation="vertical">
 
@@ -27,7 +27,7 @@
 
     <FrameLayout
       android:layout_width="match_parent"
-      android:layout_height="match_parent">
+      android:layout_height="64dp">
 
       <com.tasomaniac.openwith.intro.lib.CircularIndicatorView
         android:id="@+id/indicator"

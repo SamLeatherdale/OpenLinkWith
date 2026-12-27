@@ -1,20 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-/*
-* Copyright 2012, The Android Open Source Project
-*
-* Licensed under the Apache License, Version 2.0 (the "License");
-* you may not use this file except in compliance with the License.
-* You may obtain a copy of the License at
-*
-*     http://www.apache.org/licenses/LICENSE-2.0
-*
-* Unless required by applicable law or agreed to in writing, software
-* distributed under the License is distributed on an "AS IS" BASIS,
-* WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
-* See the License for the specific language governing permissions and
-* limitations under the License.
-*/
--->
+<?xml version="1.0" encoding="utf-8"?>
 <com.tasomaniac.openwith.resolver.ResolverDrawerLayout xmlns:android="http://schemas.android.com/apk/res/android"
   xmlns:app="http://schemas.android.com/apk/res-auto"
   android:id="@+id/contentPanel"
@@ -29,8 +13,7 @@
   <LinearLayout
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/window_background"
-    android:elevation="8dp"
+    android:background="@color/resolver_background"
     app:layout_alwaysShow="true">
 
     <TextView
@@ -39,38 +22,38 @@
       android:layout_height="wrap_content"
       android:layout_weight="1"
       android:gravity="start|center_vertical"
-      android:minHeight="56dp"
-      android:paddingBottom="8dp"
-      android:paddingEnd="?attr/listPreferredItemPaddingRight"
-      android:paddingStart="?attr/listPreferredItemPaddingLeft"
-      android:paddingTop="8dp"
-      android:textAppearance="?android:attr/textAppearanceMedium" />
+      android:minHeight="48dp"
+      android:paddingHorizontal="24dp"
+      android:paddingVertical="8dp"
+      android:textColor="?android:attr/textColorPrimary"
+      android:textSize="16sp"
+      android:textStyle="bold" />
   </LinearLayout>
 
   <androidx.recyclerview.widget.RecyclerView
     android:id="@+id/resolver_list"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/window_background"
+    android:background="@color/resolver_background"
     android:clipToPadding="false"
     android:divider="@null"
-    android:elevation="8dp"
+    android:orientation="vertical"
+    android:paddingBottom="8dp"
     android:scrollbarStyle="outsideOverlay"
-    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
-    android:orientation="vertical" />
+    app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
   <LinearLayout
     android:id="@+id/button_bar"
     style="?attr/buttonBarStyle"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:background="@color/window_background"
-    android:elevation="8dp"
+    android:background="@color/resolver_background"
     android:gravity="end|center_vertical"
     android:measureWithLargestChild="true"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingEnd="12dp"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:paddingBottom="8dp"
     android:visibility="gone"
     app:layout_alwaysShow="true"
     app:layout_ignoreOffset="true">

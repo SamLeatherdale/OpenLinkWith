@@ -9,4 +9,6 @@ dependencies {
     implementation project(':resolver')
     implementation 'com.tasomaniac:delayed-progress:0.4'
     implementation "com.squareup.okhttp3:okhttp:$versions.okHttp"
+
+    testImplementation project(':test-support')
 }

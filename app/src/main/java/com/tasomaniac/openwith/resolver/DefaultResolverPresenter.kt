@@ -46,7 +46,7 @@ internal class DefaultResolverPresenter @Inject constructor(
             if (displayActivityInfo.packageName().isCaller()) return
 
             try {
-                val preferredIntent = Intent(Intent.ACTION_VIEW, uri)
+                val preferredIntent = Intent(sourceIntent)
                     .setComponent(preferredApp.componentName)
                 navigation.startPreferred(preferredIntent, displayActivityInfo.displayLabel)
                 view.dismiss()
@@ -62,9 +62,7 @@ internal class DefaultResolverPresenter @Inject constructor(
             viewState.filteredItem = result.filteredItem
 
             val handled = handleQuick(result)
-            if (handled) {
-                navigation.dismiss()
-            } else {
+            if (!handled) {
                 view.displayData(result)
                 view.setTitle(titleForAction(result.filteredItem))
                 view.setupActionButtons()
@@ -75,7 +73,14 @@ internal class DefaultResolverPresenter @Inject constructor(
         private fun handleQuick(result: IntentResolverResult) = when {
             result.isEmpty -> {
                 Timber.e("No app is found to handle url: %s", sourceIntent.dataString)
-                view.toast(R.string.empty_resolver_activity)
+                val url = sourceIntent.dataString
+                if (!url.isNullOrEmpty()) {
+                    view.toast(R.string.empty_resolver_activity_share_fallback)
+                    navigation.openSystemShareSheet(url)
+                } else {
+                    view.toast(R.string.empty_resolver_activity)
+                    navigation.dismiss()
+                }
                 true
             }
             else -> false

@@ -641,7 +641,6 @@ public class ResolverDrawerLayout extends ViewGroup implements NestedScrollingPa
 
         final int widthSpec = MeasureSpec.makeMeasureSpec(widthSize, MeasureSpec.EXACTLY);
         final int heightSpec = MeasureSpec.makeMeasureSpec(heightSize, MeasureSpec.EXACTLY);
-        final int widthPadding = getPaddingStart() + getPaddingEnd();
         int heightUsed = getPaddingTop() + getPaddingBottom();
 
         // Measure always-show children first.
@@ -650,7 +649,7 @@ public class ResolverDrawerLayout extends ViewGroup implements NestedScrollingPa
             final View child = getChildAt(i);
             final LayoutParams lp = (LayoutParams) child.getLayoutParams();
             if (lp.alwaysShow && child.getVisibility() != GONE) {
-                measureChildWithMargins(child, widthSpec, widthPadding, heightSpec, heightUsed);
+                measureChildWithMargins(child, widthSpec, 0, heightSpec, heightUsed);
                 heightUsed += lp.topMargin + child.getMeasuredHeight() + lp.bottomMargin;
             }
         }
@@ -662,7 +661,7 @@ public class ResolverDrawerLayout extends ViewGroup implements NestedScrollingPa
             final View child = getChildAt(i);
             final LayoutParams lp = (LayoutParams) child.getLayoutParams();
             if (!lp.alwaysShow && child.getVisibility() != GONE) {
-                measureChildWithMargins(child, widthSpec, widthPadding, heightSpec, heightUsed);
+                measureChildWithMargins(child, widthSpec, 0, heightSpec, heightUsed);
                 heightUsed += lp.topMargin + child.getMeasuredHeight() + lp.bottomMargin;
             }
         }
@@ -688,8 +687,8 @@ public class ResolverDrawerLayout extends ViewGroup implements NestedScrollingPa
         final int width = getWidth();
 
         int ypos = mTopOffset;
-        int leftEdge = getPaddingStart();
-        int rightEdge = width - getPaddingEnd();
+        int leftEdge = getPaddingLeft();
+        int rightEdge = width - getPaddingRight();
 
         final int childCount = getChildCount();
         for (int i = 0; i < childCount; i++) {

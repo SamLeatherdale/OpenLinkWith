@@ -48,7 +48,7 @@ android {
   }
 
   androidResources {
-    localeFilters += ['ar', 'de', 'en', 'es', 'fi', 'fr', 'hi', 'hr', 'in', 'it', 'iw', 'ja', 'ko', 'nl', 'pl', 'pt-rBR', 'pt-rPT', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh-rCN', 'zh-rTW']
+    localeFilters += ['ar', 'de', 'en', 'es', 'fr', 'hi', 'hr', 'in', 'it', 'iw', 'ja', 'ko', 'nl', 'pl', 'pt-rBR', 'pt-rPT', 'ru', 'sv', 'tr', 'uk', 'vi', 'zh-rCN', 'zh-rTW']
   }
 
   signingConfigs {
@@ -111,7 +111,7 @@ dependencies {
   implementation project(':redirect')
   implementation project(':resolver')
 
-  implementation 'androidx.preference:preference-ktx:1.1.1'
+  implementation 'androidx.preference:preference-ktx:1.2.1'
   implementation 'androidx.sharetarget:sharetarget:1.2.0-rc01'
 
   implementation "com.squareup.okhttp3:okhttp:$versions.okHttp"

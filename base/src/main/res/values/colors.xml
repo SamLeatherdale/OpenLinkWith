@@ -4,6 +4,5 @@
   <color name="theme_primary_dark">#303F9F</color>
   <color name="theme_accent">#009688</color>
 
-  <color name="window_background">@color/material_grey_50</color>
   <color name="feature_switch_background">#EEE</color>
 </resources>

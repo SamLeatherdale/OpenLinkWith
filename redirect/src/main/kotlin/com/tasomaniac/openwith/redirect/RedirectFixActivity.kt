@@ -3,9 +3,9 @@ package com.tasomaniac.openwith.redirect
 import android.app.Activity
 import android.content.ComponentName
 import android.content.Intent
-import android.net.Uri
 import android.os.Bundle
 import android.view.View
+import androidx.core.net.toUri
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.updatePadding
@@ -34,10 +34,11 @@ class RedirectFixActivity : DaggerAppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.redirect_activity)
 
-        val rootView = findViewById<View>(android.R.id.content)
+        val rootView = findViewById<View>(R.id.resolver_root)
+        val insetMask = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
         ViewCompat.setOnApplyWindowInsetsListener(rootView) { view, insets ->
-            val systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
-            view.updatePadding(bottom = systemBars.bottom)
+            val bars = insets.getInsets(insetMask)
+            view.updatePadding(left = bars.left, right = bars.right, bottom = bars.bottom)
             insets
         }
 
@@ -50,7 +51,10 @@ class RedirectFixActivity : DaggerAppCompatActivity() {
         val source = Intent(intent).apply {
             component = null
         }
-        val originalUrl = source.dataString!!
+        val originalUrl = source.dataString ?: run {
+            finish()
+            return
+        }
         disposable = Single.just(source)
             .filter { unshorten || browserIntentChecker.hasOnlyBrowsers(it) }
             .map { urlFix.fixUrls(it.dataString!!) }
@@ -95,16 +99,32 @@ class RedirectFixActivity : DaggerAppCompatActivity() {
 
         @JvmStatic
         fun createIntent(activity: Activity, foundUrl: String): Intent {
+            val sourceIntent = activity.intent
+            val uri = foundUrl.toUri()
+            // Only preserve MIME type for ACTION_VIEW intents; ACTION_SEND uses text/plain for the shared message body.
+            val preservedType = if (Intent.ACTION_VIEW == sourceIntent.action) sourceIntent.type else null
             return Intent(activity, RedirectFixActivity::class.java)
                 .putExtra(EXTRA_UNSHORT, false)
-                .putExtras(activity.intent)
+                .putExtras(sourceIntent)
                 .setAction(Intent.ACTION_VIEW)
-                .setData(Uri.parse(foundUrl))
+                .setDataAndType(uri, preservedType)
+                .apply {
+                    val uriFlags = sourceIntent.flags and Intent.FLAG_GRANT_READ_URI_PERMISSION
+                    if (uriFlags != 0) {
+                        addFlags(uriFlags)
+                        if (Intent.ACTION_VIEW == sourceIntent.action) {
+                            clipData = sourceIntent.clipData
+                        }
+                    }
+                }
         }
 
         @JvmField
         val EXTRA_UNSHORT = "com.tasomaniac.openwith.resolver.UNSHORT"
 
-        private fun Intent.withUrl(url: String): Intent = setData(Uri.parse(url))
+        private fun Intent.withUrl(url: String): Intent {
+            val currentType = type
+            return setDataAndType(url.toUri(), currentType)
+        }
     }
 }

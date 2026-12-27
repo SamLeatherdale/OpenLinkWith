@@ -1,6 +1,8 @@
 package com.tasomaniac.openwith.settings
 
+import android.content.Intent
 import androidx.core.app.ShareCompat
+import androidx.core.net.toUri
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.forEach
@@ -20,9 +22,26 @@ class DebugSettings @Inject constructor(
     }
 
     private fun Preference.setupDebugPreference() {
-        intent = ShareCompat.IntentBuilder(activity)
-            .setText(summary)
-            .setType("text/plain")
-            .createChooserIntent()
+        val url = summary?.toString() ?: return
+        intent = when {
+            key == KEY_VIEW_MEDIA_VIDEO_MIME -> {
+                val viewIntent = Intent(Intent.ACTION_VIEW)
+                    .setDataAndType(url.toUri(), "video/mp4")
+                Intent.createChooser(viewIntent, title)
+            }
+            key?.startsWith(PREFIX_VIEW) == true -> {
+                val viewIntent = Intent(Intent.ACTION_VIEW, url.toUri())
+                Intent.createChooser(viewIntent, title)
+            }
+            else -> ShareCompat.IntentBuilder(activity)
+                .setText(url)
+                .setType("text/plain")
+                .createChooserIntent()
+        }
+    }
+
+    companion object {
+        private const val PREFIX_VIEW = "debug_view_"
+        private const val KEY_VIEW_MEDIA_VIDEO_MIME = "debug_view_media_video_mime"
     }
 }

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="ko">
+  <string name="title_tutorial_0">Open Link With에 오신 것을 환영합니다</string>
+  <string name="description_tutorial_0">브라우저에 갇혔을 때 언제든 도와드리겠습니다.</string>
+  <string name="title_tutorial_1">이런 경험이 있으신가요?</string>
+  <string name="description_tutorial_1">링크를 클릭했는데 앱에서 바로 동영상을 보지 못하고 웹 페이지에 갇혀 버리는 경우입니다.</string>
+  <string name="title_tutorial_2">공유해 보세요!</string>
+  <string name="description_tutorial_2">링크를 이 앱으로 공유하기만 하면 다른 앱으로 전환해 드립니다.</string>
+  <string name="description_tutorial_3"><![CDATA[
+    <strong>항상</strong>을 선택하면 해당 링크를 항상 지정한 앱으로 열도록 설정할 수 있습니다.
+  ]]></string>
+  <string name="description_tutorial_4"><![CDATA[
+    <strong>홈 화면에 추가</strong>를 사용하여 즐겨찾는 링크를 원하는 앱으로 빠르게 열 수 있습니다.
+  ]]></string>
+  <string name="title_tutorial_5">사용 통계 접근</string>
+  <string name="description_tutorial_5"><![CDATA[
+    선택 사항으로 <strong>사용 통계 접근</strong> 권한을 허용하면 링크를 공유한 브라우저를 감지해 더 똑똑하게 동작합니다.
+  ]]></string>
+  <string name="usage_access_give_access">권한 허용</string>
+  <string name="title_preferred_apps">기본 앱</string>
+</resources>

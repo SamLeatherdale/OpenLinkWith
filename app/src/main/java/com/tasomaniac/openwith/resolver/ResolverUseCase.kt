@@ -56,23 +56,28 @@ internal class ResolverUseCase @Inject constructor(
 
     fun persistSelectedIntent(intent: Intent, alwaysCheck: Boolean) {
         val component = intent.component ?: return
+        val host = intent.data?.host
 
-        val preferredApp = PreferredApp(
-            host = intent.data!!.host!!,
-            component = component.flattenToString(),
-            preferred = alwaysCheck
-        )
-        Completable
-            .fromAction { dao.insert(preferredApp) }
-            .compose(scheduling.forCompletable())
-            .subscribe()
+        if (!host.isNullOrEmpty()) {
+            val preferredApp = PreferredApp(
+                host = host,
+                component = component.flattenToString(),
+                preferred = alwaysCheck
+            )
+            Completable
+                .fromAction { dao.insert(preferredApp) }
+                .compose(scheduling.forCompletable())
+                .subscribe()
+        }
 
         history.add(component.packageName)
         history.save()
     }
 
     fun deleteFailedHost(uri: Uri) {
-        Completable.fromAction { dao.deleteHost(uri.host!!) }
+        val host = uri.host
+        if (host.isNullOrEmpty()) return
+        Completable.fromAction { dao.deleteHost(host) }
             .compose(scheduling.forCompletable())
             .subscribe()
     }

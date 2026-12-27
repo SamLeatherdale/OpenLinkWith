@@ -45,6 +45,37 @@
       android:title="Missing HTTP Intent"
       android:summary="www.google.com"/>
 
+    <Preference
+      android:title="SFTP link (share)"
+      android:summary="sftp://nas.local/movie.mkv"/>
+
+    <Preference
+      android:title="RTSP link (share)"
+      android:summary="rtsp://stream.example.com:554/live"/>
+
+    <Preference
+      android:title="SMB link (share)"
+      android:summary="smb://server/share/video.mp4"/>
+
+    <Preference
+      android:title="Content URI (share)"
+      android:summary="content://com.android.providers.media.documents/document/video%3A123"/>
+
+    <Preference
+      android:key="debug_view_media_mp4"
+      android:title="Media MP4 (VIEW, no MIME)"
+      android:summary="https://example.com/sample.mp4"/>
+
+    <Preference
+      android:key="debug_view_media_mp3"
+      android:title="Media MP3 (VIEW, no MIME)"
+      android:summary="http://example.com/audio.mp3"/>
+
+    <Preference
+      android:key="debug_view_media_video_mime"
+      android:title="Media stream (VIEW, video/mp4)"
+      android:summary="https://example.com/stream"/>
+
   </PreferenceCategory>
 
 </PreferenceScreen>

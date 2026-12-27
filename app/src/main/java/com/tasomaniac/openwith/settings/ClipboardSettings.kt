@@ -1,6 +1,8 @@
 package com.tasomaniac.openwith.settings
 
 import android.content.ClipboardManager
+import android.view.View
+import android.view.ViewTreeObserver
 import androidx.core.view.doOnLayout
 import androidx.preference.PreferenceCategory
 import com.tasomaniac.openwith.R
@@ -16,11 +18,41 @@ class ClipboardSettings @Inject constructor(
 ) : Settings(fragment) {
 
     private var preferenceCategory: PreferenceCategory? = null
+    private var observedView: View? = null
 
-    override fun resume() {
-        fragment.requireView().doOnLayout {
+    private val windowFocusListener = ViewTreeObserver.OnWindowFocusChangeListener { hasFocus ->
+        if (hasFocus) {
             updateClipboard()
         }
+    }
+
+    override fun resume() {
+        val view = fragment.view ?: return
+        removeWindowFocusListener()
+        observedView = view
+        view.viewTreeObserver.addOnWindowFocusChangeListener(windowFocusListener)
+        // Android 10+ requires window focus to read clipboard; also retry on focus regain after returning from Recents.
+        if (view.isLaidOut && view.hasWindowFocus()) {
+            updateClipboard()
+        } else {
+            view.doOnLayout {
+                if (it.hasWindowFocus()) {
+                    updateClipboard()
+                }
+            }
+        }
+    }
+
+    override fun pause() {
+        removeWindowFocusListener()
+    }
+
+    private fun removeWindowFocusListener() {
+        val view = observedView ?: return
+        if (view.viewTreeObserver.isAlive) {
+            view.viewTreeObserver.removeOnWindowFocusChangeListener(windowFocusListener)
+        }
+        observedView = null
     }
 
     private fun updateClipboard() {
