@@ -9,13 +9,13 @@ buildscript {
     ext.versions = [
             compileSdk : 37, // Android 17
             minSdk     : 24, // Android 7.0 (Nougat)
-            versionCode: 30603,
-            versionName: "2026.12.1",
+            versionCode: 30604,
+            versionName: "2026.12.2",
 
             dagger     : '2.57.2',
             lifecycle  : '2.4.0',
             okHttp     : '4.8.0',
-            room       : '2.4.0',
+            room       : '2.8.5',
     ]
 }
 
